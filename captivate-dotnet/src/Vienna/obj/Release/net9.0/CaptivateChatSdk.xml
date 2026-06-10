@@ -1,0 +1,2328 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Vienna</name>
+    </assembly>
+    <members>
+        <member name="T:Vienna.Configuration.CaptivateChatOptions">
+            <summary>
+            Configuration options for Captivate Chat client.
+            </summary>
+        </member>
+        <member name="P:Vienna.Configuration.CaptivateChatOptions.ApiKey">
+            <summary>
+            Gets or sets the API key for authentication.
+            </summary>
+        </member>
+        <member name="P:Vienna.Configuration.CaptivateChatOptions.Mode">
+            <summary>
+            Gets or sets the environment mode (Production or Development).
+            </summary>
+        </member>
+        <member name="P:Vienna.Configuration.CaptivateChatOptions.MaxReconnectAttempts">
+            <summary>
+            Gets or sets the maximum number of reconnection attempts.
+            </summary>
+        </member>
+        <member name="P:Vienna.Configuration.CaptivateChatOptions.ReconnectDelayMs">
+            <summary>
+            Gets or sets the delay between reconnection attempts in milliseconds.
+            </summary>
+        </member>
+        <member name="P:Vienna.Configuration.CaptivateChatOptions.EnableDebugLogging">
+            <summary>
+            Gets or sets whether debug logging is enabled.
+            </summary>
+        </member>
+        <member name="P:Vienna.Configuration.CaptivateChatOptions.ConnectionTimeoutMs">
+            <summary>
+            Gets or sets the connection timeout in milliseconds.
+            </summary>
+        </member>
+        <member name="T:Vienna.Configuration.EnvironmentMode">
+            <summary>
+            Represents the environment mode for the Captivate Chat client.
+            </summary>
+        </member>
+        <member name="F:Vienna.Configuration.EnvironmentMode.Production">
+            <summary>
+            Production environment.
+            </summary>
+        </member>
+        <member name="F:Vienna.Configuration.EnvironmentMode.Development">
+            <summary>
+            Development environment.
+            </summary>
+        </member>
+        <member name="T:Vienna.Configuration.EndpointConfiguration">
+            <summary>
+            Centralizes endpoint URL configuration following DRY principle.
+            </summary>
+        </member>
+        <member name="M:Vienna.Configuration.EndpointConfiguration.GetWebSocketUrl(Vienna.Configuration.EnvironmentMode,System.String)">
+            <summary>
+            Gets the WebSocket URL for the specified mode and API key.
+            </summary>
+        </member>
+        <member name="M:Vienna.Configuration.EndpointConfiguration.GetHttpBaseUrl(Vienna.Configuration.EnvironmentMode)">
+            <summary>
+            Gets the HTTP base URL for the specified mode.
+            </summary>
+        </member>
+        <member name="M:Vienna.Configuration.EndpointConfiguration.GetMessageEndpoint(Vienna.Configuration.EnvironmentMode)">
+            <summary>
+            Gets the message endpoint URL for the specified mode.
+            </summary>
+        </member>
+        <member name="M:Vienna.Configuration.EndpointConfiguration.GetUserConversationsEndpoint(Vienna.Configuration.EnvironmentMode)">
+            <summary>
+            Gets the user conversations endpoint URL for the specified mode.
+            </summary>
+        </member>
+        <member name="M:Vienna.Configuration.EndpointConfiguration.GetConversationsEndpoint(Vienna.Configuration.EnvironmentMode)">
+            <summary>
+            Gets the conversations endpoint URL for the specified mode.
+            </summary>
+        </member>
+        <member name="P:Vienna.Configuration.EndpointConfiguration.FileToTextEndpoint">
+            <summary>
+            Gets the file-to-text API endpoint.
+            </summary>
+        </member>
+        <member name="P:Vienna.Configuration.EndpointConfiguration.PresignedUrlEndpoint">
+            <summary>
+            Gets the presigned URL API endpoint.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.SendActionRequestDto">
+            <summary>
+            Request DTO for sending an action.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SendActionRequestDto.Type">
+            <summary>
+            Gets or sets the action type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SendActionRequestDto.Id">
+            <summary>
+            Gets or sets the action ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SendActionRequestDto.Data">
+            <summary>
+            Gets or sets the action data.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SendActionRequestDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.ActionReceivedDto">
+            <summary>
+            Action received from server DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ActionReceivedDto.Id">
+            <summary>
+            Gets or sets the action ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ActionReceivedDto.Data">
+            <summary>
+            Gets or sets the action data.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ActionReceivedDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.GetUserConversationsRequestDto">
+            <summary>
+            Request DTO for getting user conversations.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetUserConversationsRequestDto.UserId">
+            <summary>
+            Gets or sets the user ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetUserConversationsRequestDto.Filter">
+            <summary>
+            Gets or sets the filter criteria.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetUserConversationsRequestDto.Search">
+            <summary>
+            Gets or sets the search criteria.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetUserConversationsRequestDto.Pagination">
+            <summary>
+            Gets or sets the pagination options.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetUserConversationsRequestDto.ApiKeys">
+            <summary>
+            Gets or sets the API keys for multi-tenant scenarios.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.PaginationRequestDto">
+            <summary>
+            Pagination request DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationRequestDto.Page">
+            <summary>
+            Gets or sets the page number.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationRequestDto.Limit">
+            <summary>
+            Gets or sets the page size limit.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.GetUserConversationsResponseDto">
+            <summary>
+            Response DTO for getting user conversations.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetUserConversationsResponseDto.Conversations">
+            <summary>
+            Gets or sets the list of conversations.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetUserConversationsResponseDto.Pagination">
+            <summary>
+            Gets or sets the pagination information.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.ConversationInfoDto">
+            <summary>
+            Individual conversation information DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationInfoDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationInfoDto.Metadata">
+            <summary>
+            Gets or sets the conversation metadata.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationInfoDto.ApiKey">
+            <summary>
+            Gets or sets the API key associated with the conversation (for multi-tenant scenarios).
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.PaginationResponseDto">
+            <summary>
+            Pagination response DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationResponseDto.HasNextPage">
+            <summary>
+            Gets or sets whether there is a next page.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationResponseDto.HasPrevPage">
+            <summary>
+            Gets or sets whether there is a previous page.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationResponseDto.Page">
+            <summary>
+            Gets or sets the current page number.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationResponseDto.PageSize">
+            <summary>
+            Gets or sets the page size.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationResponseDto.Total">
+            <summary>
+            Gets or sets the total number of items.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationResponseDto.TotalPages">
+            <summary>
+            Gets or sets the total number of pages.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationResponseDto.HasNext">
+            <summary>
+            Gets whether there is a next page (alias for HasNextPage for consistency).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PaginationResponseDto.HasPrevious">
+            <summary>
+            Gets whether there is a previous page (alias for HasPrevPage for consistency).
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.SetMetadataRequestDto">
+            <summary>
+            Request DTO for setting conversation metadata.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SetMetadataRequestDto.ClientMessageId">
+            <summary>
+            Gets or sets the client message ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SetMetadataRequestDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SetMetadataRequestDto.Metadata">
+            <summary>
+            Gets or sets the metadata to set.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.DeleteUserConversationsRequestDto">
+            <summary>
+            Request DTO for deleting user conversations.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.DeleteUserConversationsRequestDto.UserId">
+            <summary>
+            Gets or sets the user ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.DeleteUserConversationsRequestDto.ConversationIds">
+            <summary>
+            Gets or sets the list of conversation IDs to delete.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.DeleteUserConversationsRequestDto.HardDelete">
+            <summary>
+            Gets or sets whether to perform a hard delete (true) or soft delete (false).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.DeleteUserConversationsRequestDto.SoftDelete">
+            <summary>
+            Gets or sets whether to perform a soft delete (deprecated, use HardDelete instead).
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.EndConversationRequestDto">
+            <summary>
+            Request DTO for ending a conversation.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.EndConversationRequestDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.ConversationStartRequestDto">
+            <summary>
+            Request DTO for starting a conversation (conversation_start event).
+            Matches TypeScript: createConversation(userId, userBasicInfo, metadata, autoConversationStart, privateMetadata)
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationStartRequestDto.UserId">
+            <summary>
+            Gets or sets the user ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationStartRequestDto.UserBasicInfo">
+            <summary>
+            Gets or sets the basic user information (e.g., name, email).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationStartRequestDto.Metadata">
+            <summary>
+            Gets or sets the conversation metadata.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.ConversationCreatedDto">
+            <summary>
+            Response DTO for conversation created event.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationCreatedDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationCreatedDto.UserId">
+            <summary>
+            Gets or sets the user ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationCreatedDto.Metadata">
+            <summary>
+            Gets or sets the conversation metadata.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileToTextRequestDto">
+            <summary>
+            Request DTO for file-to-text conversion.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileToTextRequestDto.IncludeMetadata">
+            <summary>
+            Gets or sets whether to include metadata in the response.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileToTextRequestDto.Storage">
+            <summary>
+            Gets or sets whether to store the file.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileToTextResponseDto">
+            <summary>
+            Response DTO for file-to-text conversion.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileToTextResponseDto.Text">
+            <summary>
+            Gets or sets the extracted text.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileToTextResponseDto.Storage">
+            <summary>
+            Gets or sets the storage information (when storage is enabled).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileToTextResponseDto.Metadata">
+            <summary>
+            Gets or sets the file metadata.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.GetPresignedUrlRequestDto">
+            <summary>
+            Request DTO for getting presigned URL.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetPresignedUrlRequestDto.FileKey">
+            <summary>
+            Gets or sets the file key.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetPresignedUrlRequestDto.ExpirationSeconds">
+            <summary>
+            Gets or sets the expiration time in seconds.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.GetPresignedUrlResponseDto">
+            <summary>
+            Response DTO for getting presigned URL.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetPresignedUrlResponseDto.PresignedUrl">
+            <summary>
+            Gets or sets the presigned URL.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetPresignedUrlResponseDto.FileKey">
+            <summary>
+            Gets or sets the file key.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetPresignedUrlResponseDto.ExpiresIn">
+            <summary>
+            Gets or sets the expiration time in seconds.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileObjectDto">
+            <summary>
+            DTO representing a file object with text content and storage information.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileObjectDto.Filename">
+            <summary>
+            Gets or sets the filename.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileObjectDto.Type">
+            <summary>
+            Gets or sets the file type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileObjectDto.Url">
+            <summary>
+            Gets or sets the URL (when storage is false).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileObjectDto.Storage">
+            <summary>
+            Gets or sets the storage information (when storage is true).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileObjectDto.TextContent">
+            <summary>
+            Gets or sets the text content extracted from the file.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileConversionResponseDto">
+            <summary>
+            Response DTO for file conversion operations.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResponseDto.Success">
+            <summary>
+            Gets or sets whether the conversion was successful.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResponseDto.Text">
+            <summary>
+            Gets or sets the extracted text.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResponseDto.FileKey">
+            <summary>
+            Gets or sets the file key (when storage is enabled).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResponseDto.PresignedUrl">
+            <summary>
+            Gets or sets the presigned URL (when storage is enabled).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResponseDto.ExpiresIn">
+            <summary>
+            Gets or sets the expiration time in seconds.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResponseDto.FileSize">
+            <summary>
+            Gets or sets the file size in bytes.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResponseDto.ProcessingTime">
+            <summary>
+            Gets or sets the processing time in milliseconds.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResponseDto.Error">
+            <summary>
+            Gets or sets the error message (when conversion fails).
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileConversionResultDto">
+            <summary>
+            DTO representing the result of a file conversion.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResultDto.Text">
+            <summary>
+            Gets or sets the extracted text.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResultDto.FileKey">
+            <summary>
+            Gets or sets the file key.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResultDto.PresignedUrl">
+            <summary>
+            Gets or sets the presigned URL.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResultDto.ExpiresIn">
+            <summary>
+            Gets or sets the expiration time.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResultDto.FileSize">
+            <summary>
+            Gets or sets the file size.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileConversionResultDto.ProcessingTime">
+            <summary>
+            Gets or sets the processing time.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.PresignedUrlResponseDto">
+            <summary>
+            Response DTO for presigned URL generation.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PresignedUrlResponseDto.Success">
+            <summary>
+            Gets or sets whether the request was successful.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PresignedUrlResponseDto.PresignedUrl">
+            <summary>
+            Gets or sets the presigned URL.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.PresignedUrlResponseDto.Error">
+            <summary>
+            Gets or sets the error message (when generation fails).
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.RequestLiveChatRequestDto">
+            <summary>
+            Request DTO for requesting live chat.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.RequestLiveChatRequestDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.RequestLiveChatRequestDto.ClientMessageId">
+            <summary>
+            Gets or sets the client message ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.RequestLiveChatRequestDto.Metadata">
+            <summary>
+            Gets or sets optional metadata for the live chat request.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.LiveChatEventDto">
+            <summary>
+            Live chat event payload DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.LiveChatEventDto.EventType">
+            <summary>
+            Gets or sets the event type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.LiveChatEventDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.LiveChatEventDto.Data">
+            <summary>
+            Gets or sets additional event data.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.LiveChatMessageDto">
+            <summary>
+            Live chat message DTO.
+            Matches API response structure with content blocks.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.LiveChatMessageDto.Type">
+            <summary>
+            Gets or sets the message type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.LiveChatMessageDto.Content">
+            <summary>
+            Gets or sets the message content blocks.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.LiveChatMessageDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.LiveChatMessageDto.Timestamp">
+            <summary>
+            Gets or sets the message timestamp.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.LiveChatMessageDto.Sender">
+            <summary>
+            Gets or sets the sender information.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.EventMessageDto">
+            <summary>
+            Base event wrapper for WebSocket/HTTP communication.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.EventMessageDto.Action">
+            <summary>
+            Gets or sets the action type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.EventMessageDto.Event">
+            <summary>
+            Gets or sets the event details.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.EventDto">
+            <summary>
+            Event details container.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.EventDto.EventType">
+            <summary>
+            Gets or sets the event type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.EventDto.EventPayload">
+            <summary>
+            Gets or sets the event payload.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.EventDto.SocketId">
+            <summary>
+            Gets or sets the socket ID for HTTP requests.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.CreateConversationRequestDto">
+            <summary>
+            Request DTO for creating a new conversation.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.CreateConversationRequestDto.UserId">
+            <summary>
+            Gets or sets the user ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.CreateConversationRequestDto.UserBasicInfo">
+            <summary>
+            Gets or sets the user basic information.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.CreateConversationRequestDto.Metadata">
+            <summary>
+            Gets or sets the conversation metadata.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.SendMessageRequestDto">
+            <summary>
+            Request DTO for sending a user message.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SendMessageRequestDto.Type">
+            <summary>
+            Gets or sets the message type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SendMessageRequestDto.ClientMessageId">
+            <summary>
+            Gets or sets the client message ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SendMessageRequestDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SendMessageRequestDto.Content">
+            <summary>
+            Gets or sets the message content.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.TextMessageContentDto">
+            <summary>
+            Message content for text messages.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TextMessageContentDto.Type">
+            <summary>
+            Gets or sets the content type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TextMessageContentDto.Text">
+            <summary>
+            Gets or sets the text content.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileMessageContentDto">
+            <summary>
+            Message content for file messages.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMessageContentDto.Type">
+            <summary>
+            Gets or sets the content type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMessageContentDto.Files">
+            <summary>
+            Gets or sets the files array.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileMessageItemDto">
+            <summary>
+            Individual file item in a message.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMessageItemDto.Filename">
+            <summary>
+            Gets or sets the filename.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMessageItemDto.Type">
+            <summary>
+            Gets or sets the file type (MIME type).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMessageItemDto.Url">
+            <summary>
+            Gets or sets the file URL (when storage is false).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMessageItemDto.Storage">
+            <summary>
+            Gets or sets the storage information (when storage is true).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMessageItemDto.TextContent">
+            <summary>
+            Gets or sets the text content extracted from the file.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileStorageDto">
+            <summary>
+            File storage information DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileStorageDto.FileKey">
+            <summary>
+            Gets or sets the file key.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileStorageDto.PresignedUrl">
+            <summary>
+            Gets or sets the presigned URL.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileStorageDto.ExpiresIn">
+            <summary>
+            Gets or sets the expiration time in seconds.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileStorageDto.FileSize">
+            <summary>
+            Gets or sets the file size in bytes.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileStorageDto.ProcessingTime">
+            <summary>
+            Gets or sets the processing time in milliseconds.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileTextContentDto">
+            <summary>
+            File text content DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileTextContentDto.Type">
+            <summary>
+            Gets or sets the content type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileTextContentDto.Text">
+            <summary>
+            Gets or sets the extracted text.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileTextContentDto.Metadata">
+            <summary>
+            Gets or sets the file metadata.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.FileMetadataDto">
+            <summary>
+            File metadata DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMetadataDto.Source">
+            <summary>
+            Gets or sets the source.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMetadataDto.OriginalFileName">
+            <summary>
+            Gets or sets the original filename.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.FileMetadataDto.StorageType">
+            <summary>
+            Gets or sets the storage type.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.ApiResponseDto`1">
+            <summary>
+            Generic API response wrapper DTO.
+            </summary>
+            <typeparam name="T">The type of the response data.</typeparam>
+        </member>
+        <member name="P:Vienna.DTOs.ApiResponseDto`1.Status">
+            <summary>
+            Gets or sets the response status.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ApiResponseDto`1.Message">
+            <summary>
+            Gets or sets the response message.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ApiResponseDto`1.Data">
+            <summary>
+            Gets or sets the response data.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ApiResponseDto`1.Event">
+            <summary>
+            Gets or sets the event (for event-wrapped responses).
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.SuccessResponseDto">
+            <summary>
+            Simple success response DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SuccessResponseDto.Status">
+            <summary>
+            Gets or sets the response status.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SuccessResponseDto.Message">
+            <summary>
+            Gets or sets the response message.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.ErrorResponseDto">
+            <summary>
+            Error response DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ErrorResponseDto.Status">
+            <summary>
+            Gets or sets the error status.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ErrorResponseDto.Message">
+            <summary>
+            Gets or sets the error message.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ErrorResponseDto.ErrorCode">
+            <summary>
+            Gets or sets the error code.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ErrorResponseDto.Details">
+            <summary>
+            Gets or sets additional error details.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.GetTranscriptResponseDto">
+            <summary>
+            Response DTO for getting conversation transcript.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetTranscriptResponseDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GetTranscriptResponseDto.Transcript">
+            <summary>
+            Gets or sets the transcript messages.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.TranscriptMessageDto">
+            <summary>
+            Individual transcript message DTO.
+            Handles both user messages (messages = array) and bot messages (messages = object with nested array).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.MessageId">
+            <summary>
+            Gets or sets the message ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.SenderType">
+            <summary>
+            Gets or sets the sender type (e.g., "user", "bot", "agent").
+            API returns "from" field.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.MessagesRaw">
+            <summary>
+            Gets or sets the raw messages field (can be array or object).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.CreatedAt">
+            <summary>
+            Gets or sets the created at timestamp.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.Timestamp">
+            <summary>
+            Gets or sets the message timestamp.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.Files">
+            <summary>
+            Gets or sets the files attached to the message.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.ChannelName">
+            <summary>
+            Gets or sets the channel name.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.ChatbotName">
+            <summary>
+            Gets or sets the chatbot name.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.Metadata">
+            <summary>
+            Gets or sets additional metadata.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.Role">
+            <summary>
+            Gets the role (alias for SenderType for convenience).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.Messages">
+            <summary>
+            Gets the parsed content blocks from the messages field.
+            Handles both user format (direct array) and bot format (nested object).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.TranscriptMessageDto.Content">
+            <summary>
+            Gets the combined content as plain text from all message blocks.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.WebSocketMessageDto">
+            <summary>
+            WebSocket message wrapper DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.WebSocketMessageDto.Event">
+            <summary>
+            Gets or sets the event.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.WebSocketEventDto">
+            <summary>
+            WebSocket event DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.WebSocketEventDto.EventType">
+            <summary>
+            Gets or sets the event type.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.WebSocketEventDto.EventPayload">
+            <summary>
+            Gets or sets the event payload.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.SocketConnectedDto">
+            <summary>
+            Socket connected event payload DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.SocketConnectedDto.SocketId">
+            <summary>
+            Gets or sets the socket ID.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.ConversationStartSuccessDto">
+            <summary>
+            Conversation start success event payload DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationStartSuccessDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationStartSuccessDto.UserId">
+            <summary>
+            Gets or sets the user ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ConversationStartSuccessDto.Metadata">
+            <summary>
+            Gets or sets the metadata.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.ContentBlockDto">
+            <summary>
+            Content block DTO for messages.
+            Matches TypeScript: { type: 'text', text: string } or other content types.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ContentBlockDto.Type">
+            <summary>
+            Gets or sets the content type (e.g., "text", "image", "file").
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ContentBlockDto.Text">
+            <summary>
+            Gets or sets the text content (for text type).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ContentBlockDto.Url">
+            <summary>
+            Gets or sets the URL (for image/file types).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.ContentBlockDto.AdditionalProperties">
+            <summary>
+            Gets or sets additional properties for extensibility.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.BotInfoDto">
+            <summary>
+            Bot information DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.BotInfoDto.Id">
+            <summary>
+            Gets or sets the bot ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.BotInfoDto.Name">
+            <summary>
+            Gets or sets the bot name.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.BotMessageDto">
+            <summary>
+            Bot message event payload DTO.
+            Matches API response: { type: "message_create", bot: {...}, content: [{type: "text", text: "..."}] }
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.BotMessageDto.Type">
+            <summary>
+            Gets or sets the message type (e.g., "message_create").
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.BotMessageDto.Bot">
+            <summary>
+            Gets or sets the bot information.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.BotMessageDto.Content">
+            <summary>
+            Gets or sets the message content blocks.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.BotMessageDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.BotMessageDto.MessageId">
+            <summary>
+            Gets or sets the message ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.BotMessageDto.Timestamp">
+            <summary>
+            Gets or sets the timestamp.
+            </summary>
+        </member>
+        <member name="T:Vienna.DTOs.GeneralErrorDto">
+            <summary>
+            General error event payload DTO.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GeneralErrorDto.ConversationId">
+            <summary>
+            Gets or sets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GeneralErrorDto.ErrorCode">
+            <summary>
+            Gets or sets the error code.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GeneralErrorDto.ErrorDescription">
+            <summary>
+            Gets or sets the error description.
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GeneralErrorDto.MessageLink">
+            <summary>
+            Gets or sets the message link for large messages (error code 413).
+            </summary>
+        </member>
+        <member name="P:Vienna.DTOs.GeneralErrorDto.Message">
+            <summary>
+            Gets the error message (alias for ErrorDescription for convenience).
+            </summary>
+        </member>
+        <member name="T:Vienna.EventArgs.MessageReceivedEventArgs">
+            <summary>
+            Event arguments for message received events.
+            </summary>
+        </member>
+        <member name="M:Vienna.EventArgs.MessageReceivedEventArgs.#ctor(System.Collections.Generic.List{Vienna.DTOs.ContentBlockDto},System.String)">
+            <summary>
+            Initializes a new instance of the MessageReceivedEventArgs class with content blocks.
+            </summary>
+            <param name="contentBlocks">The message content blocks.</param>
+            <param name="messageType">The message type (e.g., "ai_agent", "human_agent").</param>
+        </member>
+        <member name="M:Vienna.EventArgs.MessageReceivedEventArgs.#ctor(System.String,System.String)">
+            <summary>
+            Initializes a new instance of the MessageReceivedEventArgs class with string content (legacy).
+            </summary>
+            <param name="content">The message content as string.</param>
+            <param name="messageType">The message type (e.g., "ai_agent", "human_agent").</param>
+        </member>
+        <member name="P:Vienna.EventArgs.MessageReceivedEventArgs.ContentBlocks">
+            <summary>
+            Gets the message content blocks (structured format).
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.MessageReceivedEventArgs.Content">
+            <summary>
+            Gets the message content as plain text (combined from all text blocks).
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.MessageReceivedEventArgs.MessageType">
+            <summary>
+            Gets the message type (e.g., "ai_agent", "human_agent").
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.MessageReceivedEventArgs.Timestamp">
+            <summary>
+            Gets the timestamp when the message was received.
+            </summary>
+        </member>
+        <member name="T:Vienna.EventArgs.ActionReceivedEventArgs">
+            <summary>
+            Event arguments for action received events.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.ActionReceivedEventArgs.ActionId">
+            <summary>
+            Gets the action ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.ActionReceivedEventArgs.Data">
+            <summary>
+            Gets the action data.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.ActionReceivedEventArgs.Timestamp">
+            <summary>
+            Gets the timestamp when the action was received.
+            </summary>
+        </member>
+        <member name="M:Vienna.EventArgs.ActionReceivedEventArgs.#ctor(System.String,System.Object)">
+            <summary>
+            Initializes a new instance of the ActionReceivedEventArgs class.
+            </summary>
+        </member>
+        <member name="T:Vienna.EventArgs.LiveChatEventArgs">
+            <summary>
+            Event arguments for live chat events.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.LiveChatEventArgs.EventType">
+            <summary>
+            Gets the event type.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.LiveChatEventArgs.Payload">
+            <summary>
+            Gets the event payload.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.LiveChatEventArgs.Timestamp">
+            <summary>
+            Gets the timestamp when the event occurred.
+            </summary>
+        </member>
+        <member name="M:Vienna.EventArgs.LiveChatEventArgs.#ctor(System.String,System.Object)">
+            <summary>
+            Initializes a new instance of the LiveChatEventArgs class.
+            </summary>
+        </member>
+        <member name="T:Vienna.EventArgs.ConversationEndedEventArgs">
+            <summary>
+            Event arguments for conversation ended events.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.ConversationEndedEventArgs.ConversationId">
+            <summary>
+            Gets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.ConversationEndedEventArgs.Reason">
+            <summary>
+            Gets the reason for ending.
+            </summary>
+        </member>
+        <member name="P:Vienna.EventArgs.ConversationEndedEventArgs.Timestamp">
+            <summary>
+            Gets the timestamp when the conversation ended.
+            </summary>
+        </member>
+        <member name="M:Vienna.EventArgs.ConversationEndedEventArgs.#ctor(System.String,System.String)">
+            <summary>
+            Initializes a new instance of the ConversationEndedEventArgs class.
+            </summary>
+        </member>
+        <member name="T:Vienna.Interfaces.IConnectionManager">
+            <summary>
+            Manages connection lifecycle including reconnection logic (Single Responsibility Principle).
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.IConnectionManager.IsConnected">
+            <summary>
+            Gets a value indicating whether the connection is active.
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.IConnectionManager.ReconnectAttempts">
+            <summary>
+            Gets the current reconnection attempt count.
+            </summary>
+        </member>
+        <member name="E:Vienna.Interfaces.IConnectionManager.ConnectionStateChanged">
+            <summary>
+            Event raised when the connection state changes.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IConnectionManager.ConnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Connects to the service.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IConnectionManager.DisconnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Disconnects from the service.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IConnectionManager.ReconnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Attempts to reconnect with exponential backoff.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IConnectionManager.EnsureConnectedAsync(System.Threading.CancellationToken)">
+            <summary>
+            Ensures the connection is active before executing an operation.
+            </summary>
+        </member>
+        <member name="T:Vienna.Interfaces.IFileService">
+            <summary>
+            Abstraction for file operations (Interface Segregation Principle).
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IFileService.ConvertFileToTextAsync(System.IO.Stream,System.String,System.Boolean,System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Converts a file to text using the file-to-text API.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IFileService.GetPresignedUrlAsync(System.String,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Generates a presigned URL for file access.
+            </summary>
+        </member>
+        <member name="T:Vienna.Interfaces.FileConversionResult">
+            <summary>
+            Result of file conversion operation.
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.FileConversionResult.Text">
+            <summary>
+            Gets or sets the extracted text from the file.
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.FileConversionResult.Storage">
+            <summary>
+            Gets or sets the storage information.
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.FileConversionResult.Metadata">
+            <summary>
+            Gets or sets the file metadata.
+            </summary>
+        </member>
+        <member name="T:Vienna.Interfaces.PresignedUrlResponse">
+            <summary>
+            Response from presigned URL request.
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.PresignedUrlResponse.PresignedUrl">
+            <summary>
+            Gets or sets the presigned URL for file access.
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.PresignedUrlResponse.ExpiresIn">
+            <summary>
+            Gets or sets the expiration time in seconds.
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.PresignedUrlResponse.FileKey">
+            <summary>
+            Gets or sets the file key.
+            </summary>
+        </member>
+        <member name="T:Vienna.Interfaces.IHttpClientService">
+            <summary>
+            Abstraction for HTTP client operations (Dependency Inversion Principle).
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IHttpClientService.PostAsync``2(System.String,``0,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Sends a POST request with JSON content.
+            </summary>
+            <typeparam name="TRequest">The type of the request body.</typeparam>
+            <typeparam name="TResponse">The type of the response.</typeparam>
+            <param name="url">The endpoint URL.</param>
+            <param name="request">The request body.</param>
+            <param name="apiKey">The API key for authentication.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The deserialized response.</returns>
+        </member>
+        <member name="M:Vienna.Interfaces.IHttpClientService.GetAsync``1(System.String,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Sends a GET request.
+            </summary>
+            <typeparam name="TResponse">The type of the response.</typeparam>
+            <param name="url">The endpoint URL.</param>
+            <param name="apiKey">The API key for authentication.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The deserialized response.</returns>
+        </member>
+        <member name="M:Vienna.Interfaces.IHttpClientService.DeleteAsync``2(System.String,``0,System.String,System.Threading.CancellationToken)">
+            <summary>
+            Sends a DELETE request with JSON content.
+            </summary>
+            <typeparam name="TRequest">The type of the request body.</typeparam>
+            <typeparam name="TResponse">The type of the response.</typeparam>
+            <param name="url">The endpoint URL.</param>
+            <param name="request">The request body.</param>
+            <param name="apiKey">The API key for authentication.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The deserialized response.</returns>
+        </member>
+        <member name="M:Vienna.Interfaces.IHttpClientService.UploadFileAsync``1(System.String,System.IO.Stream,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Threading.CancellationToken)">
+            <summary>
+            Uploads a file with multipart form data.
+            </summary>
+            <typeparam name="TResponse">The type of the response.</typeparam>
+            <param name="url">The endpoint URL.</param>
+            <param name="fileContent">The file content stream.</param>
+            <param name="fileName">The file name.</param>
+            <param name="additionalFields">Additional form fields.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>The deserialized response.</returns>
+        </member>
+        <member name="T:Vienna.Interfaces.ILogger">
+            <summary>
+            Abstraction for logging operations (Dependency Inversion Principle).
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.ILogger.IsDebugEnabled">
+            <summary>
+            Gets or sets a value indicating whether debug logging is enabled.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.ILogger.LogDebug(System.String,System.Object[])">
+            <summary>
+            Logs a debug message.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.ILogger.LogInformation(System.String,System.Object[])">
+            <summary>
+            Logs an informational message.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.ILogger.LogWarning(System.String,System.Object[])">
+            <summary>
+            Logs a warning message.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.ILogger.LogError(System.String,System.Exception,System.Object[])">
+            <summary>
+            Logs an error message.
+            </summary>
+        </member>
+        <member name="T:Vienna.Interfaces.IWebSocketClient">
+            <summary>
+            Abstraction for WebSocket client operations (Dependency Inversion Principle).
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.IWebSocketClient.IsConnected">
+            <summary>
+            Gets a value indicating whether the WebSocket is connected.
+            </summary>
+        </member>
+        <member name="P:Vienna.Interfaces.IWebSocketClient.SocketId">
+            <summary>
+            Gets the socket ID received from the server.
+            </summary>
+        </member>
+        <member name="E:Vienna.Interfaces.IWebSocketClient.MessageReceived">
+            <summary>
+            Event raised when a message is received.
+            </summary>
+        </member>
+        <member name="E:Vienna.Interfaces.IWebSocketClient.Connected">
+            <summary>
+            Event raised when the connection is established.
+            </summary>
+        </member>
+        <member name="E:Vienna.Interfaces.IWebSocketClient.Disconnected">
+            <summary>
+            Event raised when the connection is closed.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IWebSocketClient.ConnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Connects to the WebSocket server.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IWebSocketClient.DisconnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Disconnects from the WebSocket server.
+            </summary>
+        </member>
+        <member name="M:Vienna.Interfaces.IWebSocketClient.SendAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Sends a message through the WebSocket.
+            </summary>
+        </member>
+        <member name="T:Vienna.Models.Action">
+            <summary>
+            Represents an action sent between client and server.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.Action.Id">
+            <summary>
+            Unique action identifier.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.Action.Data">
+            <summary>
+            Action payload data.
+            </summary>
+        </member>
+        <member name="T:Vienna.Models.FileObject">
+            <summary>
+            Represents a file object with storage and text content information.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileObject.Id">
+            <summary>
+            Gets or sets the file ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileObject.FileName">
+            <summary>
+            Gets or sets the file name.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileObject.FileType">
+            <summary>
+            Gets or sets the file type.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileObject.Storage">
+            <summary>
+            Gets or sets the storage information for the file.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileObject.TextContent">
+            <summary>
+            Gets or sets the text content extracted from the file.
+            </summary>
+        </member>
+        <member name="T:Vienna.Models.FileStorage">
+            <summary>
+            Represents file storage information.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileStorage.FileKey">
+            <summary>
+            Gets or sets the file key for storage.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileStorage.PresignedUrl">
+            <summary>
+            Gets or sets the presigned URL for file access.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileStorage.ExpiresIn">
+            <summary>
+            Gets or sets the expiration time in seconds.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileStorage.FileSize">
+            <summary>
+            Gets or sets the file size in bytes.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileStorage.ProcessingTime">
+            <summary>
+            Gets or sets the processing time in milliseconds.
+            </summary>
+        </member>
+        <member name="T:Vienna.Models.FileTextContent">
+            <summary>
+            Represents text content extracted from a file.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileTextContent.Type">
+            <summary>
+            Gets or sets the content type.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileTextContent.Text">
+            <summary>
+            Gets or sets the extracted text.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileTextContent.Metadata">
+            <summary>
+            Gets or sets the metadata.
+            </summary>
+        </member>
+        <member name="T:Vienna.Models.FileMetadata">
+            <summary>
+            Represents metadata for a file.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileMetadata.Source">
+            <summary>
+            Gets or sets the source of the file.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileMetadata.OriginalFileName">
+            <summary>
+            Gets or sets the original file name.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.FileMetadata.StorageType">
+            <summary>
+            Gets or sets the storage type.
+            </summary>
+        </member>
+        <member name="T:Vienna.Models.Message">
+            <summary>
+            Represents a chat message.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.Message.MessageId">
+            <summary>
+            Unique identifier for the message.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.Message.ConversationId">
+            <summary>
+            The conversation this message belongs to.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.Message.SenderId">
+            <summary>
+            The user ID of the sender.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.Message.SenderName">
+            <summary>
+            The display name of the sender (optional).
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.Message.Content">
+            <summary>
+            The message content.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.Message.Timestamp">
+            <summary>
+            The timestamp when the message was sent.
+            </summary>
+        </member>
+        <member name="T:Vienna.Models.PaginationResponse">
+            <summary>
+            Pagination information for conversation queries.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.PaginationResponse.HasNextPage">
+            <summary>
+            Indicates if there is a next page.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.PaginationResponse.HasPrevPage">
+            <summary>
+            Indicates if there is a previous page.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.PaginationResponse.Page">
+            <summary>
+            Current page number.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.PaginationResponse.PageSize">
+            <summary>
+            Number of items per page.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.PaginationResponse.Total">
+            <summary>
+            Total number of items.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.PaginationResponse.TotalPages">
+            <summary>
+            Total number of pages.
+            </summary>
+        </member>
+        <member name="T:Vienna.Models.User">
+            <summary>
+            Represents a user in the chat system.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.User.UserId">
+            <summary>
+            Unique identifier for the user.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.User.DisplayName">
+            <summary>
+            Display name of the user.
+            </summary>
+        </member>
+        <member name="P:Vienna.Models.User.Email">
+            <summary>
+            Optional email address.
+            </summary>
+        </member>
+        <member name="T:Vienna.Services.CaptivateChatApi">
+            <summary>
+            CaptivateChatAPI class for managing conversations through HTTP (sending) and WebSocket (receiving).
+            Matches the TypeScript SDK CaptivateChatAPI class.
+            </summary>
+        </member>
+        <member name="P:Vienna.Services.CaptivateChatApi.ApiKey">
+            <summary>
+            Gets the API key.
+            </summary>
+        </member>
+        <member name="P:Vienna.Services.CaptivateChatApi.Mode">
+            <summary>
+            Gets the environment mode.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.SetDebugMode(System.Boolean)">
+            <summary>
+            Sets the debug mode for CaptivateChatAPI logging.
+            Matches TypeScript: CaptivateChatAPI.setDebugMode(enabled)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetDebugMode">
+            <summary>
+            Gets the current debug mode state for CaptivateChatAPI.
+            Matches TypeScript: CaptivateChatAPI.getDebugMode()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetConversations">
+            <summary>
+            Gets the read-only list of conversations.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.#ctor(System.String,Vienna.Configuration.EnvironmentMode)">
+            <summary>
+            Initializes a new instance of the CaptivateChatAPI class.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.CreateAsync(System.String,Vienna.Configuration.EnvironmentMode,System.Threading.CancellationToken)">
+            <summary>
+            Factory method to create and auto-connect a CaptivateChatAPI instance.
+            Matches TypeScript: CaptivateChatAPI.create(apiKey, mode)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.ConnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Connects to the WebSocket server and waits for socket_connected event.
+            Matches TypeScript: api.connect()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.ReconnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Reconnects to the WebSocket server.
+            Matches TypeScript: api.reconnect()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.DisconnectAsync(System.Threading.CancellationToken)">
+            <summary>
+            Disconnects from the WebSocket server.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.IsSocketActive">
+            <summary>
+            Checks if the WebSocket is active.
+            Matches TypeScript: api.isSocketActive()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetWebSocket">
+            <summary>
+            Gets the WebSocket client instance.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetHttpClient">
+            <summary>
+            Gets the HTTP client instance.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetLogger">
+            <summary>
+            Gets the logger instance.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetSocketId">
+            <summary>
+            Gets the current socket ID.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.SendAsync``2(``0,System.Threading.CancellationToken)">
+            <summary>
+            Sends a message via HTTP API with socket_id injection.
+            Matches TypeScript: private async _send(message: object)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.CreateConversationAsync(System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.Object},System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Threading.CancellationToken)">
+            <summary>
+            Creates a new conversation or starts a bot-first/user-first conversation.
+            Matches TypeScript: api.createConversation(userId, userBasicInfo, metadata, autoConversationStart, privateMetadata)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetUserConversationsAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Gets user conversations (simple overload accepting just userId).
+            Matches TypeScript: api.getUserConversations(userId)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetUserConversationsAsync(System.Object,System.Threading.CancellationToken)">
+            <summary>
+            Gets user conversations with filtering, search, and pagination support (accepts anonymous object).
+            Matches TypeScript: api.getUserConversations({ userId, filter, search, pagination, apiKeys })
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetUserConversationsAsync(Vienna.DTOs.GetUserConversationsRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Gets user conversations with filtering, search, and pagination support.
+            Sends via HTTP event message like TypeScript, not GET request.
+            Matches TypeScript: api.getUserConversations(request)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.DeleteUserConversationsAsync(System.String,System.Object,System.Threading.CancellationToken)">
+            <summary>
+            Deletes all conversations for a user with options (matches TypeScript signature).
+            Matches TypeScript: api.deleteUserConversations(userId, { softDelete })
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.DeleteUserConversationsAsync(System.String,System.Collections.Generic.List{System.String},System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Deletes user conversations (soft or hard delete).
+            Matches TypeScript: api.deleteUserConversations(userId, conversationIds, hardDelete)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatApi.GetConversation(System.String)">
+            <summary>
+            Gets a conversation by ID from the local cache, or creates a new one if not found.
+            Matches TypeScript: api.getConversation(conversationId)
+            </summary>
+        </member>
+        <member name="T:Vienna.Services.CaptivateChatFileManager">
+            <summary>
+            File manager for handling file uploads, storage, and presigned URL generation.
+            Supports direct file uploads with automatic text extraction and storage management.
+            Matches the TypeScript SDK CaptivateChatFileManager class.
+            </summary>
+        </member>
+        <member name="P:Vienna.Services.CaptivateChatFileManager.Type">
+            <summary>
+            Gets the type identifier for this file manager.
+            </summary>
+        </member>
+        <member name="P:Vienna.Services.CaptivateChatFileManager.Files">
+            <summary>
+            Gets the list of files managed by this instance.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.#ctor(System.Collections.Generic.List{Vienna.DTOs.FileObjectDto},Vienna.Interfaces.ILogger,System.Net.Http.HttpClient)">
+            <summary>
+            Initializes a new instance of the CaptivateChatFileManager class.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.CreateAsync(System.IO.Stream,System.String,System.String,System.Boolean,System.String,Vienna.Interfaces.ILogger,System.Threading.CancellationToken)">
+            <summary>
+            Factory method to create a CaptivateChatFileManager with automatic file-to-text conversion.
+            Matches TypeScript: CaptivateChatFileManager.create(options)
+            </summary>
+            <param name="file">The file stream to convert.</param>
+            <param name="fileName">The name of the file.</param>
+            <param name="fileType">Optional custom file type.</param>
+            <param name="storage">Whether to store the file for future reference (default: true).</param>
+            <param name="url">URL to reference the file when storage is false (required when storage is false).</param>
+            <param name="logger">Optional logger instance.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>A CaptivateChatFileManager instance with converted text.</returns>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.CreateAsync(System.String,System.String,System.Boolean,System.String,Vienna.Interfaces.ILogger,System.Threading.CancellationToken)">
+            <summary>
+            Factory method to create a CaptivateChatFileManager from a file path.
+            Matches TypeScript: CaptivateChatFileManager.create(options)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.CreateFileAsync(System.IO.Stream,System.String,System.String,System.Boolean,System.String,Vienna.Interfaces.ILogger,System.Threading.CancellationToken)">
+            <summary>
+            Factory method to create a single file object with automatic file-to-text conversion.
+            Returns just the file object instead of the full CaptivateChatFileManager wrapper.
+            Matches TypeScript: CaptivateChatFileManager.createFile(options)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.CreateMultipleAsync(System.Collections.Generic.List{System.ValueTuple{System.IO.Stream,System.String}},System.Boolean,System.Collections.Generic.List{System.String},Vienna.Interfaces.ILogger,System.Threading.CancellationToken)">
+            <summary>
+            Factory method to create multiple file inputs from an array of file streams.
+            Processes all files in parallel and returns a single CaptivateChatFileManager with all files.
+            Matches TypeScript: CaptivateChatFileManager.createMultiple(options)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.GetFirstFile">
+            <summary>
+            Gets the first file from the files array for convenience.
+            Matches TypeScript: fileManager.getFirstFile()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.GetFilename">
+            <summary>
+            Gets the filename of the first file.
+            Matches TypeScript: fileManager.getFilename()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.GetTextContent">
+            <summary>
+            Gets the text content of the first file.
+            Matches TypeScript: fileManager.getTextContent()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.GetFileType">
+            <summary>
+            Gets the file type of the first file.
+            Matches TypeScript: fileManager.getFileType()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.ToFilesArray">
+            <summary>
+            Returns the files array directly for compatibility.
+            Matches TypeScript: fileManager.toFilesArray()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.RefreshSecureUrlAsync(System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Refreshes the secure URL for the first file (if it has storage information).
+            Matches TypeScript: fileManager.refreshSecureUrl(expiresIn)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.GetSecureFileUrlAsync(System.String,System.Int32,System.Threading.CancellationToken)">
+            <summary>
+            Generates a secure URL for accessing a stored file.
+            Matches TypeScript: CaptivateChatFileManager.getSecureFileUrl(fileKey, expiresIn)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatFileManager.ConvertFileToTextAsync(System.IO.Stream,System.String,System.Boolean,System.Boolean,Vienna.Interfaces.ILogger,System.Threading.CancellationToken)">
+            <summary>
+            Converts a file to text using the file-to-text API endpoint.
+            Matches TypeScript: CaptivateChatFileManager.convertFileToText()
+            </summary>
+        </member>
+        <member name="T:Vienna.Services.CaptivateChatManager">
+            <summary>
+            Manages multiple CaptivateChatAPI instances with different API keys.
+            Provides unified access to multi-tenant conversations.
+            Matches the TypeScript SDK CaptivateChatManager class.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.#ctor(System.Collections.Generic.List{System.String},Vienna.Configuration.EnvironmentMode)">
+            <summary>
+            Initializes a new instance of the CaptivateChatManager class.
+            </summary>
+            <param name="apiKeys">Array of API keys to create instances for.</param>
+            <param name="mode">The mode of operation ('Production' or 'Development').</param>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.CreateAsync(System.Collections.Generic.List{System.String},Vienna.Configuration.EnvironmentMode,System.Threading.CancellationToken)">
+            <summary>
+            Static factory method to create and connect all CaptivateChatAPI instances.
+            All apiInstances are created using CaptivateChatAPI.CreateAsync, so they are guarded and connected.
+            Matches TypeScript: CaptivateChatManager.create(apiKeys, mode)
+            </summary>
+            <param name="apiKeys">Array of API keys to create instances for.</param>
+            <param name="mode">The mode of operation ('Production' or 'Development').</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>A promise that resolves to a connected CaptivateChatManager instance with guarded APIs.</returns>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.ConnectAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Connects all API instances.
+            Matches TypeScript: manager.connectAll()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.GetUserConversationsAsync(System.String,System.Collections.Generic.List{System.String},System.Collections.Generic.Dictionary{System.String,System.Object},System.Collections.Generic.Dictionary{System.String,System.Object},Vienna.DTOs.PaginationRequestDto,System.Threading.CancellationToken)">
+            <summary>
+            Unified getUserConversations supporting multi-api-key queries.
+            Matches TypeScript: manager.getUserConversations(options)
+            </summary>
+            <param name="userId">The user ID to fetch conversations for.</param>
+            <param name="apiKeys">Optional list of API keys to query (defaults to all keys).</param>
+            <param name="filter">Optional filter criteria.</param>
+            <param name="search">Optional search criteria.</param>
+            <param name="pagination">Optional pagination parameters.</param>
+            <param name="cancellationToken">Cancellation token.</param>
+            <returns>A tuple containing the list of conversations and pagination info.</returns>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.GetApiInstance(System.String)">
+            <summary>
+            Gets the API instance for a given API key.
+            Matches TypeScript: manager.getApiInstance(apiKey)
+            </summary>
+            <param name="apiKey">The API key.</param>
+            <returns>The CaptivateChatAPI instance, or null if not found.</returns>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.GetAllApiInstances">
+            <summary>
+            Gets all API instances managed by this manager.
+            </summary>
+            <returns>A collection of all CaptivateChatAPI instances.</returns>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.GetAllApiKeys">
+            <summary>
+            Gets all API keys managed by this manager.
+            </summary>
+            <returns>A collection of all API keys.</returns>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.HasApiKey(System.String)">
+            <summary>
+            Checks if an API key is managed by this manager.
+            </summary>
+            <param name="apiKey">The API key to check.</param>
+            <returns>True if the API key is managed, false otherwise.</returns>
+        </member>
+        <member name="M:Vienna.Services.CaptivateChatManager.DisconnectAllAsync(System.Threading.CancellationToken)">
+            <summary>
+            Disconnects all API instances.
+            </summary>
+        </member>
+        <member name="T:Vienna.Services.Conversation">
+            <summary>
+            Represents a conversation session, handling HTTP (sending) and WebSocket (receiving).
+            Matches the TypeScript SDK Conversation class.
+            </summary>
+        </member>
+        <member name="P:Vienna.Services.Conversation.ConversationId">
+            <summary>
+            Gets the conversation ID.
+            </summary>
+        </member>
+        <member name="P:Vienna.Services.Conversation.ApiKey">
+            <summary>
+            Gets the API key.
+            </summary>
+        </member>
+        <member name="P:Vienna.Services.Conversation.Metadata">
+            <summary>
+            Gets or sets the conversation metadata.
+            </summary>
+        </member>
+        <member name="E:Vienna.Services.Conversation.MessageReceived">
+            <summary>
+            Event raised when a message is received (bot or human agent).
+            </summary>
+        </member>
+        <member name="E:Vienna.Services.Conversation.ActionReceived">
+            <summary>
+            Event raised when an action is received.
+            </summary>
+        </member>
+        <member name="E:Vienna.Services.Conversation.LiveChatEvent">
+            <summary>
+            Event raised when a live chat event occurs.
+            </summary>
+        </member>
+        <member name="E:Vienna.Services.Conversation.ConversationEnded">
+            <summary>
+            Event raised when the conversation is ended.
+            </summary>
+        </member>
+        <member name="E:Vienna.Services.Conversation.ErrorOccurred">
+            <summary>
+            Event raised when an error occurs.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.#ctor(System.String,Vienna.Interfaces.IWebSocketClient,System.Collections.Generic.Dictionary{System.String,System.Object},System.String,Vienna.Configuration.EnvironmentMode,System.String,Vienna.Interfaces.IHttpClientService,Vienna.Interfaces.ILogger)">
+            <summary>
+            Initializes a new instance of the Conversation class.
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.GetConversationId">
+            <summary>
+            Gets the conversation ID.
+            Matches TypeScript: conversation.getConversationId()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.IsSocketActive">
+            <summary>
+            Checks if the WebSocket is active.
+            Matches TypeScript: conversation.isSocketActive()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.RestartListeners">
+            <summary>
+            Restarts WebSocket listeners for real-time communication.
+            Matches TypeScript: conversation.restartListeners()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.SendMessageAsync(System.String,System.Threading.CancellationToken)">
+            <summary>
+            Sends a text message to the conversation.
+            Matches TypeScript: conversation.sendMessage(content)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.SendMessageAsync(System.Object,System.Threading.CancellationToken)">
+            <summary>
+            Sends a message to the conversation with custom content.
+            Matches TypeScript: conversation.sendMessage(content)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.SetMetadataAsync(System.Collections.Generic.Dictionary{System.String,System.Object},System.Threading.CancellationToken)">
+            <summary>
+            Sets metadata for the conversation.
+            Matches TypeScript: conversation.setMetadata(metadata)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.SetPrivateMetadataAsync(System.Collections.Generic.Dictionary{System.String,System.Object},System.Threading.CancellationToken)">
+            <summary>
+            Sets private metadata for the conversation.
+            Matches TypeScript: conversation.setPrivateMetadata(privateMetadata)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.GetMetadataAsync(System.Threading.CancellationToken)">
+            <summary>
+            Requests metadata for the conversation using HTTP request with direct response.
+            Matches TypeScript: conversation.getMetadata()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.DeleteAsync(System.Boolean,System.Threading.CancellationToken)">
+            <summary>
+            Deletes this conversation using HTTP request with direct response.
+            Matches TypeScript: conversation.delete({ softDelete })
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.EditMessageAsync(System.String,System.Object,System.Threading.CancellationToken)">
+            <summary>
+            Edits a message in the conversation using HTTP request with direct response.
+            Matches TypeScript: conversation.editMessage(messageId, content)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.SendActionAsync(System.String,System.Collections.Generic.Dictionary{System.String,System.Object},System.Threading.CancellationToken)">
+            <summary>
+            Sends an action to the conversation.
+            Matches TypeScript: conversation.sendAction(actionId, data)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.GetTranscriptAsync(System.Threading.CancellationToken)">
+            <summary>
+            Gets the conversation transcript.
+            Matches TypeScript: conversation.getTranscript()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.RequestLiveChatAsync(System.Collections.Generic.Dictionary{System.String,System.Object},System.Threading.CancellationToken)">
+            <summary>
+            Requests live chat (human agent assistance).
+            Matches TypeScript: conversation.requestLiveChat(metadata)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.EndConversationAsync(System.Threading.CancellationToken)">
+            <summary>
+            Ends the conversation.
+            Matches TypeScript: conversation.endConversation()
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.OnMessage(System.Action{System.String,System.String})">
+            <summary>
+            Registers a message callback (alternative to event subscription).
+            Matches TypeScript: conversation.onMessage(callback)
+            Handles large messages that are too big for WebSocket (error code 413).
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.OnActionReceived(System.Action{System.Collections.Generic.List{Vienna.DTOs.ActionReceivedDto}})">
+            <summary>
+            Registers an action received callback.
+            Matches TypeScript: conversation.onActionReceived(callback)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.OnConversationUpdate(System.Action{System.Collections.Generic.Dictionary{System.String,System.Object}})">
+            <summary>
+            Registers a conversation update callback.
+            Matches TypeScript: conversation.onConversationUpdate(callback)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.OnError(System.Action{Vienna.DTOs.GeneralErrorDto})">
+            <summary>
+            Registers an error callback.
+            Matches TypeScript: conversation.onError(callback)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.RemoveListener(System.String,System.Delegate)">
+            <summary>
+            Removes a specific event listener.
+            Matches TypeScript: private removeListener(eventType, callback)
+            </summary>
+        </member>
+        <member name="M:Vienna.Services.Conversation.GetBaseUrl">
+            <summary>
+            Gets the base URL for API requests based on the current mode.
+            Matches TypeScript: private getBaseUrl()
+            </summary>
+        </member>
+        <member name="T:Vienna.Utilities.CaptivateLogger">
+            <summary>
+            Default implementation of ILogger for Captivate Chat SDK.
+            </summary>
+        </member>
+        <member name="P:Vienna.Utilities.CaptivateLogger.IsDebugEnabled">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.CaptivateLogger.#ctor(System.Boolean)">
+            <summary>
+            Initializes a new instance of the CaptivateLogger class.
+            </summary>
+        </member>
+        <member name="M:Vienna.Utilities.CaptivateLogger.LogDebug(System.String,System.Object[])">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.CaptivateLogger.LogInformation(System.String,System.Object[])">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.CaptivateLogger.LogWarning(System.String,System.Object[])">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.CaptivateLogger.LogError(System.String,System.Exception,System.Object[])">
+            <inheritdoc/>
+        </member>
+        <member name="T:Vienna.Utilities.ConnectionManager">
+            <summary>
+            Manages WebSocket connection lifecycle including reconnection with exponential backoff.
+            Implements Single Responsibility Principle - only handles connection management.
+            </summary>
+        </member>
+        <member name="P:Vienna.Utilities.ConnectionManager.IsConnected">
+            <inheritdoc/>
+        </member>
+        <member name="P:Vienna.Utilities.ConnectionManager.ReconnectAttempts">
+            <inheritdoc/>
+        </member>
+        <member name="E:Vienna.Utilities.ConnectionManager.ConnectionStateChanged">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.ConnectionManager.#ctor(Vienna.Interfaces.IWebSocketClient,Vienna.Configuration.CaptivateChatOptions,Vienna.Interfaces.ILogger)">
+            <summary>
+            Initializes a new instance of the ConnectionManager class.
+            </summary>
+        </member>
+        <member name="M:Vienna.Utilities.ConnectionManager.ConnectAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.ConnectionManager.DisconnectAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.ConnectionManager.ReconnectAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.ConnectionManager.EnsureConnectedAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="T:Vienna.Utilities.HttpClientService">
+            <summary>
+            Implementation of IHttpClientService using HttpClient.
+            Follows Single Responsibility Principle - handles only HTTP operations.
+            </summary>
+        </member>
+        <member name="M:Vienna.Utilities.HttpClientService.#ctor(Vienna.Interfaces.ILogger,System.Net.Http.HttpClient)">
+            <summary>
+            Initializes a new instance of the HttpClientService class.
+            </summary>
+        </member>
+        <member name="M:Vienna.Utilities.HttpClientService.PostAsync``2(System.String,``0,System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.HttpClientService.GetAsync``1(System.String,System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.HttpClientService.DeleteAsync``2(System.String,``0,System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.HttpClientService.UploadFileAsync``1(System.String,System.IO.Stream,System.String,System.Collections.Generic.Dictionary{System.String,System.String},System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.HttpClientService.Dispose">
+            <summary>
+            Disposes the HTTP client resources.
+            </summary>
+        </member>
+        <member name="M:Vienna.Utilities.HttpClientService.Dispose(System.Boolean)">
+            <summary>
+            Disposes the HTTP client resources.
+            </summary>
+            <param name="disposing">True if disposing managed resources.</param>
+        </member>
+        <member name="T:Vienna.Utilities.WebSocketClient">
+            <summary>
+            WebSocket client implementation using ClientWebSocket.
+            Implements IWebSocketClient for dependency injection and testability.
+            </summary>
+        </member>
+        <member name="P:Vienna.Utilities.WebSocketClient.IsConnected">
+            <inheritdoc/>
+        </member>
+        <member name="P:Vienna.Utilities.WebSocketClient.SocketId">
+            <inheritdoc/>
+        </member>
+        <member name="E:Vienna.Utilities.WebSocketClient.MessageReceived">
+            <inheritdoc/>
+        </member>
+        <member name="E:Vienna.Utilities.WebSocketClient.Connected">
+            <inheritdoc/>
+        </member>
+        <member name="E:Vienna.Utilities.WebSocketClient.Disconnected">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.WebSocketClient.#ctor(System.String,Vienna.Interfaces.ILogger)">
+            <summary>
+            Initializes a new instance of the WebSocketClient class.
+            </summary>
+            <param name="url">The WebSocket URL to connect to.</param>
+            <param name="logger">Logger instance for debugging.</param>
+        </member>
+        <member name="M:Vienna.Utilities.WebSocketClient.ConnectAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.WebSocketClient.DisconnectAsync(System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.WebSocketClient.SendAsync(System.String,System.Threading.CancellationToken)">
+            <inheritdoc/>
+        </member>
+        <member name="M:Vienna.Utilities.WebSocketClient.ReceiveMessagesAsync(System.Threading.CancellationToken)">
+            <summary>
+            Continuously receives messages from the WebSocket.
+            </summary>
+        </member>
+        <member name="M:Vienna.Utilities.WebSocketClient.Dispose">
+            <summary>
+            Disposes the WebSocket resources.
+            </summary>
+        </member>
+        <member name="M:Vienna.Utilities.WebSocketClient.Dispose(System.Boolean)">
+            <summary>
+            Disposes the WebSocket resources.
+            </summary>
+            <param name="disposing">True if disposing managed resources.</param>
+        </member>
+    </members>
+</doc>

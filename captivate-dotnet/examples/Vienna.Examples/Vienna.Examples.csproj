@@ -1,0 +1,15 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Development: Use local project reference -->
+    <!-- <ProjectReference Include="..\..\src\Vienna\Vienna.csproj" /> -->
+    
+    <!-- NuGet Testing: Using published Vienna 1.1.0 from NuGet.org -->
+    <PackageReference Include="Vienna" />
+  </ItemGroup>
+
+</Project>

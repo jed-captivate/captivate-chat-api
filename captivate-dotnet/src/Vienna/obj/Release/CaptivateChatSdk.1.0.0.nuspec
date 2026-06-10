@@ -1,0 +1,28 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://schemas.microsoft.com/packaging/2012/06/nuspec.xsd">
+  <metadata>
+    <id>Vienna</id>
+    <version>1.0.0</version>
+    <authors>Jedism</authors>
+    <license type="expression">MIT</license>
+    <licenseUrl>https://licenses.nuget.org/MIT</licenseUrl>
+    <readme>README.md</readme>
+    <projectUrl>https://github.com/captivatechat/captivate-chat-api</projectUrl>
+    <description>Official .NET SDK for Captivate Chat API. Provides real-time WebSocket communication, HTTP messaging, file management, and multi-tenant support. Built with SOLID principles and full async/await support.</description>
+    <releaseNotes>Initial release with full TypeScript SDK parity including CaptivateChatAPI, Conversation, CaptivateChatFileManager, and CaptivateChatManager support.</releaseNotes>
+    <copyright>Copyright © Captivate Chat 2025</copyright>
+    <tags>chat websocket realtime captivate sdk messaging conversation ai chatbot</tags>
+    <repository type="git" url="https://github.com/captivatechat/captivate-chat-api" commit="454b13d4fed62fce79ed10957b47cb8947d79502" />
+    <dependencies>
+      <group targetFramework="net9.0">
+        <dependency id="System.Net.WebSockets.Client" version="4.3.2" exclude="Build,Analyzers" />
+        <dependency id="System.Text.Json" version="9.0.0" exclude="Build,Analyzers" />
+      </group>
+    </dependencies>
+  </metadata>
+  <files>
+    <file src="/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/src/Vienna/bin/Release/net9.0/Vienna.dll" target="lib/net9.0/Vienna.dll" />
+    <file src="/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/src/Vienna/bin/Release/net9.0/Vienna.xml" target="lib/net9.0/Vienna.xml" />
+    <file src="/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/src/Vienna/README.md" target="/README.md" />
+  </files>
+</package>

@@ -8,3 +8,6 @@ test-file-input.html
 test-e2e-chat.html
 problems.txt
 test-metadata-action.html
+# .NET Integration Test Configuration (contains API keys)
+**/appsettings.IntegrationTests.json
+**/appsettings.Development.json

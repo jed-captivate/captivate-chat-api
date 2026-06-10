@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "dgSpecHash": "fU6OX1cCpNM=",
+  "success": true,
+  "projectFilePath": "/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/examples/MinimalApi/MinimalApi.csproj",
+  "expectedPackageFiles": [
+    "/Users/jed/.nuget/packages/microsoft.aspnetcore.openapi/9.0.0/microsoft.aspnetcore.openapi.9.0.0.nupkg.sha512",
+    "/Users/jed/.nuget/packages/microsoft.extensions.apidescription.server/6.0.5/microsoft.extensions.apidescription.server.6.0.5.nupkg.sha512",
+    "/Users/jed/.nuget/packages/microsoft.openapi/1.6.17/microsoft.openapi.1.6.17.nupkg.sha512",
+    "/Users/jed/.nuget/packages/scalar.aspnetcore/1.2.42/scalar.aspnetcore.1.2.42.nupkg.sha512",
+    "/Users/jed/.nuget/packages/sonaranalyzer.csharp/10.4.0.108396/sonaranalyzer.csharp.10.4.0.108396.nupkg.sha512",
+    "/Users/jed/.nuget/packages/swashbuckle.aspnetcore/6.5.0/swashbuckle.aspnetcore.6.5.0.nupkg.sha512",
+    "/Users/jed/.nuget/packages/swashbuckle.aspnetcore.swagger/6.5.0/swashbuckle.aspnetcore.swagger.6.5.0.nupkg.sha512",
+    "/Users/jed/.nuget/packages/swashbuckle.aspnetcore.swaggergen/6.5.0/swashbuckle.aspnetcore.swaggergen.6.5.0.nupkg.sha512",
+    "/Users/jed/.nuget/packages/swashbuckle.aspnetcore.swaggerui/6.5.0/swashbuckle.aspnetcore.swaggerui.6.5.0.nupkg.sha512",
+    "/Users/jed/.nuget/packages/vienna/1.1.0/vienna.1.1.0.nupkg.sha512"
+  ],
+  "logs": []
+}

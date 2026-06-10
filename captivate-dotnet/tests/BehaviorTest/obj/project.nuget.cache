@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "tW1gelO3WdY=",
+  "success": true,
+  "projectFilePath": "/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/tests/BehaviorTest/BehaviorTest.csproj",
+  "expectedPackageFiles": [
+    "/Users/jed/.nuget/packages/sonaranalyzer.csharp/10.4.0.108396/sonaranalyzer.csharp.10.4.0.108396.nupkg.sha512"
+  ],
+  "logs": []
+}

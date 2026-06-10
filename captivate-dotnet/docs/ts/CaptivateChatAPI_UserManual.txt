@@ -1,0 +1,136 @@
+# Captivate Chat API (TypeScript) — User Manual
+
+## Overview
+
+The Captivate Chat API is a TypeScript-based project designed to provide chat-related functionality, likely for integration into web applications. It includes an API layer, file management, conversation handling, and a sample web interface.
+
+## Project Structure
+
+```
+captivate-chat-api-ts/
+├── index.html
+├── LICENSE
+├── nodemon.json
+├── package.json
+├── README.md
+├── test-e2e-chat.html
+├── test-file-input.html
+├── tsconfig.json
+├── webpack.config.js
+└── src/
+    ├── index.ts
+    └── api/
+        ├── CaptivateChatAPI.ts
+        ├── CaptivateChatFileManager.ts
+        ├── CaptivateChatManager.ts
+        └── Conversation.ts
+```
+
+### Key Files and Folders
+
+- `index.html`: Main web interface for interacting with the chat API.
+- `test-e2e-chat.html`, `test-file-input.html`: Test pages for end-to-end chat and file input features.
+- `src/`: Source code directory.
+  - `index.ts`: Entry point for the TypeScript application.
+  - `api/`: Contains core API and logic modules.
+    - `CaptivateChatAPI.ts`: Main API interface for chat operations.
+    - `CaptivateChatFileManager.ts`: Handles file-related operations (uploads, downloads).
+    - `CaptivateChatManager.ts`: Manages chat sessions and message flow.
+    - `Conversation.ts`: Defines conversation data structures and logic.
+- `package.json`: Project metadata and dependencies.
+- `webpack.config.js`: Webpack configuration for bundling.
+- `tsconfig.json`: TypeScript configuration.
+
+## Installation
+
+1. **Clone the repository** (if not already done):
+
+   ```sh
+   git clone <repository-url>
+   cd captivate-chat-api-ts
+   ```
+
+2. **Install dependencies**:
+
+   ```sh
+   npm install
+   ```
+
+3. **Build the project**:
+
+   ```sh
+   npm run build
+   ```
+
+4. **Run the development server** (if available):
+
+   ```sh
+   npm start
+   ```
+
+   Or use nodemon for hot-reloading (if configured):
+
+   ```sh
+   npx nodemon
+   ```
+
+## Usage
+
+### Web Interface
+
+- Open `index.html` in your browser to access the main chat interface.
+- Use `test-e2e-chat.html` for end-to-end chat testing.
+- Use `test-file-input.html` to test file upload features.
+
+### API Usage
+
+The main API is exposed via the `CaptivateChatAPI` class in `src/api/CaptivateChatAPI.ts`. You can import and use it in your TypeScript/JavaScript code:
+
+```typescript
+import { CaptivateChatAPI } from './src/api/CaptivateChatAPI';
+
+const chatApi = new CaptivateChatAPI();
+chatApi.sendMessage('Hello, world!');
+```
+
+#### Common Operations
+
+- **Send a message**: Use the `sendMessage` method.
+- **Receive messages**: Listen for events or use polling methods (see API docs or code).
+- **Manage conversations**: Use the `Conversation` class for creating and managing chat threads.
+- **File uploads/downloads**: Use `CaptivateChatFileManager` for handling file operations.
+
+### Configuration
+
+- Edit `package.json` to update project metadata or scripts.
+- Adjust `tsconfig.json` for TypeScript settings.
+- Modify `webpack.config.js` for build customization.
+
+## Testing
+
+- Use the provided HTML test files for manual testing in the browser.
+- Automated tests (if any) can be run with:
+
+  ```sh
+  npm test
+  ```
+
+## Extending the Project
+
+- Add new API features in the `src/api/` directory.
+- Update the web interface in `index.html` or add new HTML files for additional features.
+- Use TypeScript for type safety and maintainability.
+
+## Troubleshooting
+
+- Ensure all dependencies are installed (`npm install`).
+- Check the browser console for errors when using the web interface.
+- Review the README.md for additional project-specific instructions.
+
+## License
+
+See `LICENSE` for licensing information.
+
+---
+
+If you need a more detailed manual (with code examples, API reference, or screenshots), please let me know!

@@ -1,0 +1,78 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>Vienna.Tests</name>
+    </assembly>
+    <members>
+        <member name="T:Vienna.Tests.Integration.CaptivateChatApiIntegrationTests">
+            <summary>
+            Integration tests for CaptivateChatApi.
+            These tests require valid API keys configured in appsettings.IntegrationTests.json
+            </summary>
+        </member>
+        <member name="T:Vienna.Tests.Integration.ConversationLifecycleIntegrationTests">
+            <summary>
+            Integration tests for complete conversation lifecycle scenarios.
+            Tests the full workflow: create → send/receive → re-access → view history.
+            </summary>
+        </member>
+        <member name="T:Vienna.Tests.Integration.IntegrationTestBase">
+            <summary>
+            Base class for integration tests.
+            Provides configuration and helper methods.
+            </summary>
+        </member>
+        <member name="M:Vienna.Tests.Integration.IntegrationTestBase.SkipIfNotConfigured">
+            <summary>
+            Skip test if integration tests are not configured.
+            </summary>
+        </member>
+        <member name="T:Vienna.Tests.Integration.IntegrationTestConfiguration">
+            <summary>
+            Configuration for integration tests.
+            Reads from appsettings.IntegrationTests.json (gitignored).
+            </summary>
+        </member>
+        <member name="P:Vienna.Tests.Integration.IntegrationTestConfiguration.ApiKey">
+            <summary>
+            Primary API key for testing.
+            </summary>
+        </member>
+        <member name="P:Vienna.Tests.Integration.IntegrationTestConfiguration.SecondApiKey">
+            <summary>
+            Secondary API key for manager/multi-tenant tests.
+            </summary>
+        </member>
+        <member name="P:Vienna.Tests.Integration.IntegrationTestConfiguration.Mode">
+            <summary>
+            Environment mode (Development or Production).
+            </summary>
+        </member>
+        <member name="P:Vienna.Tests.Integration.IntegrationTestConfiguration.RunIntegrationTests">
+            <summary>
+            Whether to run integration tests (requires valid API keys).
+            </summary>
+        </member>
+        <member name="P:Vienna.Tests.Integration.IntegrationTestConfiguration.ConnectionTimeout">
+            <summary>
+            Connection timeout in milliseconds.
+            </summary>
+        </member>
+        <member name="P:Vienna.Tests.Integration.IntegrationTestConfiguration.TestUserId">
+            <summary>
+            Test user ID for integration tests.
+            </summary>
+        </member>
+        <member name="M:Vienna.Tests.Integration.IntegrationTestConfiguration.CanRunIntegrationTests">
+            <summary>
+            Check if integration tests can run.
+            </summary>
+        </member>
+        <member name="T:Vienna.Tests.Services.CaptivateChatFileManagerTests">
+            <summary>
+            Unit tests for CaptivateChatFileManager service.
+            Tests file upload, text extraction, and presigned URL generation.
+            </summary>
+        </member>
+    </members>
+</doc>

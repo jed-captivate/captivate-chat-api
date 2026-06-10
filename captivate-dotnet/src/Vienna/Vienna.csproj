@@ -1,0 +1,35 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- NuGet Package Information -->
+    <PackageId>Vienna</PackageId>
+    <Version>1.1.1</Version>
+    <Description>Vienna - Official .NET SDK for Captivate Chat API. Provides real-time WebSocket communication, HTTP messaging, file management, and multi-tenant support. Built with SOLID principles and full async/await support.</Description>
+    <PackageTags>vienna;chat;websocket;realtime;captivate;sdk;messaging;conversation;ai;chatbot</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://github.com/captivatechat/captivate-chat-api</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/captivatechat/captivate-chat-api</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <!-- <PackageIcon>icon.png</PackageIcon> -->
+    <PackageReleaseNotes>v1.1.1: Added ConversationUpdated event for real-time conversation updates (full TypeScript SDK parity). Enhanced README with comprehensive documentation for all 4 services (14 CaptivateChatAPI methods, 12 Conversation methods, 9 Manager methods, 10 FileManager methods). All 113 tests passing.</PackageReleaseNotes>
+    
+    <!-- Build Configuration -->
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    
+    <!-- Documentation -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn> <!-- Suppress missing XML comment warnings -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Vienna.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,99 @@
+# Captivate Chat API — API Folder Documentation
+
+This document provides inline documentation and descriptions of the main exported classes and methods for each file in the `src/api` folder.
+
+---
+
+## CaptivateChatAPI.ts
+
+**Main Class:** `CaptivateChatAPI`
+
+- Manages conversations using HTTP for sending and WebSocket for receiving messages.
+- Handles WebSocket connection setup for different environments (browser, Node.js, React Native).
+- Provides automatic reconnection and socket state management via a proxy guard.
+- Debug logging is available via a global debug flag and custom logger.
+- **Key Properties:**
+  - `apiKey`: API key for authentication.
+  - `mode`: 'prod' or 'dev' mode.
+  - `url`: WebSocket URL.
+  - `socket`: WebSocket connection instance.
+  - `conversations`: Map of conversation objects.
+  - `socketId`: ID for the current socket session.
+- **Key Features:**
+  - Real-time message receiving via WebSocket.
+  - HTTP-based message sending.
+  - Automatic reconnection and error handling.
+  - Debug logging for API operations.
+
+---
+
+## CaptivateChatFileManager.ts
+
+**Main Class:** `CaptivateChatFileManager`
+
+- Handles file uploads, storage, and presigned URL generation.
+- Supports direct file uploads with automatic text extraction.
+- **Key Properties:**
+  - `type`: Always 'files'.
+  - `files`: Array of file objects with metadata, storage info, and extracted text.
+- **Key Methods:**
+  - `constructor(file, textContent, type)`: Initializes with a file and its extracted text.
+  - `static async create(options)`: Factory method to create an instance with file-to-text conversion and optional storage.
+    - `options.file`: File or Blob to upload.
+    - `options.fileName`, `options.fileType`: Optional custom file name/type.
+    - `options.storage`: Whether to store the file (default: true).
+    - `options.url`: URL reference if not storing.
+- **Key Features:**
+  - Converts files to text for chat context.
+  - Manages file storage and retrieval.
+  - Throws errors if required options are missing.
+
+---
+
+## CaptivateChatManager.ts
+
+**Main Class:** `CaptivateChatManager`
+
+- Manages multiple `CaptivateChatAPI` instances, one per API key.
+- **Key Properties:**
+  - `apiInstances`: Map of API key to `CaptivateChatAPI` instance.
+- **Key Methods:**
+  - `constructor(apiKeys, mode)`: Initializes API instances for each key.
+  - `static async create(apiKeys, mode)`: Factory method to create and connect all API instances.
+  - `async connectAll()`: Connects all API instances' sockets.
+  - `async getUserConversations(options)`: Retrieves user conversations across all API keys, returning `Conversation` objects.
+  - `getApiInstance(apiKey)`: Returns the `CaptivateChatAPI` instance for a given key.
+- **Key Features:**
+  - Unified management of multiple chat API connections.
+  - Aggregates and manages conversations across API keys.
+
+---
+
+## Conversation.ts
+
+**Main Class:** `Conversation`
+
+- Represents a chat conversation session.
+- Handles HTTP for sending and WebSocket for receiving messages.
+- **Key Properties:**
+  - `apiKey`: API key for HTTP communication.
+  - `conversationId`: Unique conversation identifier.
+  - `metadata`: Conversation metadata.
+  - `socket`: WebSocket connection for real-time messages.
+  - `listeners`: Map of event listeners for WebSocket events.
+  - `mode`: 'prod' or 'dev'.
+  - `socketId`: Socket ID for HTTP requests.
+- **Key Methods:**
+  - `constructor(conversationId, socket, metadata, apiKey, mode, socketId)`: Initializes a conversation.
+  - `private handleMessage(event)`: Handles incoming WebSocket messages and dispatches to listeners.
+  - `public restartListeners()`: Restarts WebSocket listeners.
+  - `private addListener(eventType, callback)`: Adds a listener for a specific event type.
+  - `public onMessage(callback)`: Registers a listener for bot or live chat messages.
+- **Key Features:**
+  - Real-time event handling for chat messages.
+  - Supports both bot and human agent messages.
+  - Extensible event listener system for custom events.
+
+---
+
+For more details, see the inline comments and JSDoc in each file. This summary should help you quickly understand the purpose and main features of each API class.

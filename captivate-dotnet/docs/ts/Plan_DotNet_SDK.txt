@@ -1,0 +1,51 @@
+# Plan: Creating a .NET SDK Version of the Captivate Chat TypeScript APIs
+
+## 1. Project Setup
+- Use .NET 10 (LTS) for maximum compatibility and support.
+- Create a new solution and class library project (e.g., `CaptivateChat.SDK`).
+- Set up folders for core APIs, file management, conversation logic, and utilities.
+
+## 2. Core Class Design
+- Mirror the main TypeScript classes:
+  - `CaptivateChatAPI` (main entry point, manages chat sessions and connections)
+  - `CaptivateChatFileManager` (handles file uploads, text extraction, storage)
+  - `CaptivateChatManager` (manages multiple API instances, user conversations)
+  - `Conversation` (represents a chat session, handles messages and events)
+- Define interfaces and models for messages, users, files, and events.
+
+## 3. Communication Layer
+- Implement HTTP client logic for sending messages and API requests (use `HttpClient`).
+- Implement WebSocket client logic for real-time updates (use `System.Net.WebSockets` or a library like `Websocket.Client`).
+- Provide automatic reconnection and error handling.
+
+## 4. File Management
+- Support file uploads and downloads.
+- Integrate with file-to-text conversion APIs if needed.
+- Handle presigned URLs and storage metadata.
+
+## 5. Conversation & Event System
+- Manage conversation state, participants, and metadata.
+- Implement event/callback system for real-time message delivery (e.g., C# events or delegates).
+- Support both bot and human agent messages.
+
+## 6. Configuration & Initialization
+- Allow configuration of API keys, environment (prod/dev), and endpoints.
+- Provide easy initialization and connection methods.
+
+## 7. Documentation & Samples
+- Write XML documentation for all public classes and methods.
+- Provide usage examples and a getting started guide.
+- Optionally, create a sample console or web app demonstrating SDK usage.
+
+## 8. Testing
+- Write unit tests for all core features.
+- Test WebSocket and HTTP integration.
+- Validate file upload and event handling.
+
+## 9. Packaging & Distribution
+- Prepare the SDK for NuGet packaging.
+- Write a README and usage instructions for NuGet consumers.
+
+---
+
+This plan will help you systematically build a robust .NET SDK that mirrors the features of your TypeScript chat APIs. Adjust or expand steps as needed for your specific requirements.

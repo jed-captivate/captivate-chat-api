@@ -1,0 +1,104 @@
+{
+  "format": 1,
+  "restore": {
+    "/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/src/Vienna/Vienna.csproj": {}
+  },
+  "projects": {
+    "/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/src/Vienna/Vienna.csproj": {
+      "version": "1.0.0",
+      "restore": {
+        "projectUniqueName": "/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/src/Vienna/Vienna.csproj",
+        "projectName": "Vienna",
+        "projectPath": "/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/src/Vienna/Vienna.csproj",
+        "packagesPath": "/Users/jed/.nuget/packages/",
+        "outputPath": "/Users/jed/Documents/Azure/captivate-chat-api-ts/captivate-dotnet/src/Vienna/obj/",
+        "projectStyle": "PackageReference",
+        "centralPackageVersionsManagementEnabled": true,
+        "configFilePaths": [
+          "/Users/jed/.nuget/NuGet/NuGet.Config"
+        ],
+        "originalTargetFrameworks": [
+          "net9.0"
+        ],
+        "sources": {
+          "https://api.nuget.org/v3/index.json": {}
+        },
+        "frameworks": {
+          "net9.0": {
+            "targetAlias": "net9.0",
+            "projectReferences": {}
+          }
+        },
+        "warningProperties": {
+          "warnAsError": [
+            "NU1605"
+          ]
+        },
+        "restoreAuditProperties": {
+          "enableAudit": "true",
+          "auditLevel": "low",
+          "auditMode": "direct"
+        },
+        "SdkAnalysisLevel": "9.0.300"
+      },
+      "frameworks": {
+        "net9.0": {
+          "targetAlias": "net9.0",
+          "dependencies": {
+            "SonarAnalyzer.CSharp": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[10.4.0.108396, )",
+              "versionCentrallyManaged": true
+            },
+            "System.Net.WebSockets.Client": {
+              "target": "Package",
+              "version": "[4.3.2, )",
+              "versionCentrallyManaged": true
+            },
+            "System.Text.Json": {
+              "target": "Package",
+              "version": "[9.0.0, )",
+              "versionCentrallyManaged": true
+            }
+          },
+          "centralPackageVersions": {
+            "coverlet.collector": "6.0.2",
+            "FluentAssertions": "6.12.1",
+            "Microsoft.AspNetCore.OpenApi": "9.0.0",
+            "Microsoft.Extensions.Configuration": "9.0.0",
+            "Microsoft.Extensions.Configuration.EnvironmentVariables": "9.0.0",
+            "Microsoft.Extensions.Configuration.Json": "9.0.0",
+            "Microsoft.NET.Test.Sdk": "17.11.1",
+            "Moq": "4.20.72",
+            "Scalar.AspNetCore": "1.2.42",
+            "SonarAnalyzer.CSharp": "10.4.0.108396",
+            "Swashbuckle.AspNetCore": "6.5.0",
+            "System.Net.WebSockets.Client": "4.3.2",
+            "System.Text.Json": "9.0.0",
+            "xunit": "2.9.2",
+            "xunit.runner.visualstudio": "2.8.2"
+          },
+          "imports": [
+            "net461",
+            "net462",
+            "net47",
+            "net471",
+            "net472",
+            "net48",
+            "net481"
+          ],
+          "assetTargetFallback": true,
+          "warn": true,
+          "frameworkReferences": {
+            "Microsoft.NETCore.App": {
+              "privateAssets": "all"
+            }
+          },
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/9.0.306/PortableRuntimeIdentifierGraph.json"
+        }
+      }
+    }
+  }
+}

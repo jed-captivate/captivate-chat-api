@@ -1,0 +1,2001 @@
+# Captivate Chat API - TypeScript SDK - Detailed API Reference
+
+## Table of Contents
+1. [Overview](#overview)
+2. [Architecture](#architecture)
+3. [Utility Functions and Exports](#utility-functions-and-exports)
+4. [CaptivateChatAPI Class](#captivatechatapi-class)
+5. [Conversation Class](#conversation-class)
+6. [CaptivateChatFileManager Class](#captivatechatfilemanager-class)
+7. [CaptivateChatManager Class](#captivatechatmanager-class)
+8. [Type Definitions](#type-definitions)
+9. [Environment Support](#environment-support)
+10. [API Endpoints Reference](#api-endpoints-reference)
+11. [Event Types](#event-types)
+12. [Error Handling](#error-handling)
+13. [Best Practices](#best-practices)
+14. [Complete Example](#complete-example)
+15. [Troubleshooting](#troubleshooting)
+
+---
+
+## Overview
+
+The Captivate Chat API TypeScript SDK provides a comprehensive solution for integrating real-time chat functionality. It uses a hybrid communication model:
+- **HTTP POST** for client-to-server communication (sending messages)
+- **WebSocket** for server-to-client real-time updates (receiving messages)
+
+### Main Exports
+
+The SDK exports three main classes:
+
+```typescript
+export { CaptivateChatAPI, CaptivateChatManager, CaptivateChatFileManager };
+```
+
+**Browser Global Usage:** All classes are automatically attached to the `window` object in browser environments:
+- `window.CaptivateChatAPI`
+- `window.CaptivateChatManager`
+- `window.CaptivateChatFileManager`
+
+**Import Examples:**
+```typescript
+// ES6 Modules
+import { CaptivateChatAPI, CaptivateChatFileManager } from 'captivate-chat-api-ts';
+
+// CommonJS
+const { CaptivateChatAPI, CaptivateChatFileManager } = require('captivate-chat-api-ts');
+
+// Browser (via script tag)
+<script src="path/to/captivate-chat-api-ts.js"></script>
+<script>
+  const api = new window.CaptivateChatAPI('your-api-key');
+</script>
+```
+
+---
+
+## Architecture
+
+### Communication Model
+- **Client → Server**: HTTP POST requests using fetch API
+- **Server → Client**: WebSocket connections for real-time updates
+- **Authentication**: API key in HTTP headers and WebSocket URL parameters
+
+### Endpoints
+**Production Mode:**
+- HTTP: `https://channel.prod.captivat.io`
+- WebSocket: `wss://channel.wss.captivatechat.ai/dev?apiKey={key}`
+
+**Development Mode:**
+- HTTP: `https://channel.dev.captivat.io`
+- WebSocket: `wss://channel-dev.wss.captivatechat.ai/dev?apiKey={key}`
+
+---
+
+## Utility Functions and Exports
+
+### WebSocket Implementation Detection
+
+The SDK automatically detects the appropriate WebSocket implementation based on the runtime environment:
+
+```typescript
+let WebSocketImpl: typeof WebSocket;
+```
+
+**Detection Order:**
+1. **Browser**: `window.WebSocket`
+2. **React Native**: `global.WebSocket`
+3. **Node.js**: `require('ws')` module
+
+**Error Handling:** Throws error if WebSocket is not available in any environment.
+
+### withSocketGuard Function
+
+Internal proxy guard function for automatic WebSocket state checking and reconnection.
+
+```typescript
+function withSocketGuard<T extends object>(instance: T): T
+```
+
+**Purpose:** Wraps CaptivateChatAPI and Conversation instances to automatically:
+- Check socket state before method execution
+- Trigger reconnection if socket is inactive
+- Execute the original method after reconnection
+
+**Excluded Methods:** 
+- `isSocketActive`
+- `connect`
+- `reconnect`
+- `getSocket`
+- `getConversationId`
+
+**Usage:** Internal use only - automatically applied via `CaptivateChatAPI.create()` factory method.
+
+### captivateLogger Export
+
+Custom debug logger that respects the debug mode setting.
+
+```typescript
+export const captivateLogger = {
+  log: (...args: any[]) => void;
+  warn: (...args: any[]) => void;
+  error: (...args: any[]) => void;
+}
+```
+
+**Methods:**
+- `log()` - Logs only when debug mode is enabled
+- `warn()` - Always logs warnings with `[CaptivateChatAPI]` prefix
+- `error()` - Always logs errors with `[CaptivateChatAPI]` prefix
+
+**Usage:**
+```typescript
+captivateLogger.log('Debug message'); // Only shown if debug mode enabled
+captivateLogger.warn('Warning message'); // Always shown
+captivateLogger.error('Error message'); // Always shown
+```
+
+### Debug Mode
+
+Global debug flag for controlling SDK logging:
+
+```typescript
+let captivateDebugMode = false; // Default: disabled
+```
+
+**Control via:**
+- `CaptivateChatAPI.setDebugMode(true)` - Enable
+- `CaptivateChatAPI.getDebugMode()` - Check current state
+
+### Original Console
+
+Preserved reference to original console methods:
+
+```typescript
+const originalConsole = {
+  log: console.log,
+  warn: console.warn,
+  error: console.error
+};
+```
+
+**Purpose:** Ensures captivateLogger can use original console methods even if they're overridden by other libraries.
+
+---
+
+## CaptivateChatAPI Class
+
+Main class for managing WebSocket connections and conversations.
+
+### Constructor
+
+```typescript
+constructor(apiKey: string, mode: 'prod' | 'dev' = 'prod')
+```
+
+**Parameters:**
+- `apiKey` (string): Your API authentication key
+- `mode` ('prod' | 'dev', optional): Operation mode, defaults to 'prod'
+
+**Properties:**
+- `private apiKey: string` - API key for authentication
+- `private mode: 'prod' | 'dev'` - Operation mode
+- `private url: string` - WebSocket URL
+- `private socket: WebSocket | null` - WebSocket connection instance
+- `private conversations: Map<string, Conversation>` - Active conversations map
+- `private socketId: string | null` - Socket ID from server
+- `private reconnectAttempts: number` - Current reconnection attempt count
+- `private maxReconnectAttempts: number` - Maximum reconnection attempts (default: 5)
+- `private reconnectDelay: number` - Delay between reconnections in ms (default: 3000)
+
+### Static Methods
+
+#### `CaptivateChatAPI.create()`
+Factory method to create and connect a CaptivateChatAPI instance with automatic socket guard.
+
+```typescript
+static async create(apiKey: string, mode: 'prod' | 'dev' = 'prod'): Promise<CaptivateChatAPI>
+```
+
+**Parameters:**
+- `apiKey` (string): API key for authentication
+- `mode` ('prod' | 'dev', optional): Operation mode
+
+**Returns:** Promise<CaptivateChatAPI> - Connected and guarded instance
+
+**Example:**
+```typescript
+const api = await CaptivateChatAPI.create('your-api-key', 'prod');
+```
+
+#### `CaptivateChatAPI.setDebugMode()`
+Enable or disable debug logging for the SDK.
+
+```typescript
+static setDebugMode(enabled: boolean): void
+```
+
+**Parameters:**
+- `enabled` (boolean): True to enable debug logging
+
+**Example:**
+```typescript
+CaptivateChatAPI.setDebugMode(true);
+```
+
+#### `CaptivateChatAPI.getDebugMode()`
+Get current debug mode state.
+
+```typescript
+static getDebugMode(): boolean
+```
+
+**Returns:** boolean - True if debug mode is enabled
+
+### Instance Methods
+
+#### `connect()`
+Establishes WebSocket connection to the server.
+
+```typescript
+async connect(): Promise<void>
+```
+
+**Returns:** Promise<void> - Resolves when connection is established
+
+**Throws:** Error if connection fails or times out (10 seconds)
+
+**Events Received:**
+- `socket_connected` - Confirms connection and provides socket_id
+
+**Example:**
+```typescript
+await api.connect();
+```
+
+#### `createConversation()`
+Creates a new conversation or starts a bot-first/user-first conversation.
+
+```typescript
+async createConversation(
+  userId: string,
+  userBasicInfo: object = {},
+  metadata: Record<string, any> = {},
+  autoConversationStart: 'bot-first' | 'user-first' = 'bot-first',
+  privateMetadata: object = {}
+): Promise<Conversation>
+```
+
+**Parameters:**
+- `userId` (string): Unique identifier for the user
+- `userBasicInfo` (object, optional): Basic user info (e.g., name, email)
+- `metadata` (Record<string, any>, optional): Public conversation metadata
+- `autoConversationStart` ('bot-first' | 'user-first', optional): Auto-start mode, defaults to 'bot-first'
+- `privateMetadata` (object, optional): Private metadata (not visible to frontend)
+
+**Returns:** Promise<Conversation> - Created conversation instance
+
+**Throws:** Error if creation fails or times out (10 seconds)
+
+**Example:**
+```typescript
+const conversation = await api.createConversation(
+  'user123',
+  { name: 'John Doe', email: 'john@example.com' },
+  { source: 'website', campaign: 'summer2024' },
+  'bot-first',
+  { internalNotes: 'VIP customer' }
+);
+```
+
+#### `getConversation()`
+Retrieves an existing conversation by ID or creates a new instance if not found.
+
+```typescript
+getConversation(conversationId: string): Conversation | void
+```
+
+**Parameters:**
+- `conversationId` (string): Unique conversation identifier
+
+**Returns:** Conversation - Conversation instance
+
+**Throws:** Error if socket is not initialized
+
+**Example:**
+```typescript
+const conversation = api.getConversation('conv_12345');
+```
+
+#### `getUserConversations()`
+Retrieves user conversations with filtering, search, and pagination support.
+
+```typescript
+async getUserConversations(
+  userIdOrOptions: string | {
+    userId: string;
+    filter?: object;
+    search?: object;
+    pagination?: { page?: string | number; limit?: string | number };
+    apiKeys?: string[];
+  }
+): Promise<{
+  conversations: Conversation[];
+  pagination?: {
+    hasNextPage: boolean;
+    hasPrevPage: boolean;
+    page: number;
+    pageSize: number;
+    total: number;
+    totalPages: number;
+  }
+}>
+```
+
+**Parameters:**
+- `userIdOrOptions`: Either a string (legacy userId) or options object:
+  - `userId` (string): User identifier
+  - `filter` (object, optional): Filter criteria
+  - `search` (object, optional): Search parameters
+  - `pagination` (object, optional): Page and limit settings
+  - `apiKeys` (string[], optional): Multiple API keys for multi-tenant search
+
+**Returns:** Promise<object> with:
+- `conversations` (Conversation[]): Array of conversation instances
+- `pagination` (object, optional): Pagination metadata
+
+**Example:**
+```typescript
+// Legacy format
+const { conversations } = await api.getUserConversations('user123');
+
+// New format with filtering
+const result = await api.getUserConversations({
+  userId: 'user123',
+  filter: { status: 'active' },
+  search: { query: 'help' },
+  pagination: { page: 1, limit: 20 }
+});
+```
+
+#### `deleteUserConversations()`
+Deletes all conversations for a specific user.
+
+```typescript
+async deleteUserConversations(
+  userId: string,
+  options: { softDelete?: boolean } = {}
+): Promise<void>
+```
+
+**Parameters:**
+- `userId` (string): User identifier
+- `options` (object, optional):
+  - `softDelete` (boolean, optional): True for soft delete, false for hard delete (default: true)
+
+**Returns:** Promise<void>
+
+**Example:**
+```typescript
+// Soft delete (default)
+await api.deleteUserConversations('user123');
+
+// Hard delete
+await api.deleteUserConversations('user123', { softDelete: false });
+```
+
+#### `getSocket()`
+Gets the WebSocket instance.
+
+```typescript
+getSocket(): WebSocket | null
+```
+
+**Returns:** WebSocket | null - WebSocket instance or null if not connected
+
+#### `getSocketId()`
+Gets the socket ID received from the server.
+
+```typescript
+getSocketId(): string | null
+```
+
+**Returns:** string | null - Socket ID or null if not available
+
+#### `isSocketActive()`
+Checks if WebSocket connection is active and open.
+
+```typescript
+isSocketActive(): boolean
+```
+
+**Returns:** boolean - True if socket is open
+
+#### `reconnect()`
+Attempts to reconnect to the WebSocket server.
+
+```typescript
+async reconnect(): Promise<void>
+```
+
+**Returns:** Promise<void>
+
+**Throws:** Error if max reconnection attempts reached
+
+#### `_send()` (Private)
+Sends a message via HTTP API.
+
+```typescript
+private async _send(message: object): Promise<any>
+```
+
+**Parameters:**
+- `message` (object): Message object to send
+
+**Returns:** Promise<any> - Response data from server
+
+**Internal Use:** Used by other methods to send HTTP requests
+
+---
+
+## Conversation Class
+
+Represents an individual conversation session.
+
+### Constructor
+
+```typescript
+constructor(
+  conversation_id: string,
+  socket: WebSocket,
+  metadata?: object,
+  apiKey?: string,
+  mode?: 'prod' | 'dev',
+  socketId?: string | null
+)
+```
+
+**Parameters:**
+- `conversation_id` (string): Unique conversation identifier
+- `socket` (WebSocket): WebSocket connection for real-time updates
+- `metadata` (object, optional): Conversation metadata
+- `apiKey` (string, optional): API key for HTTP requests
+- `mode` ('prod' | 'dev', optional): Operation mode
+- `socketId` (string | null, optional): Socket ID for HTTP requests
+
+**Properties:**
+- `public apiKey: string` - API key for HTTP requests
+- `private conversationId: string` - Unique conversation identifier
+- `private metadata: object` - Conversation metadata
+- `private socket: WebSocket` - WebSocket connection for real-time updates
+- `private listeners: Map<string, Function[]>` - Event listeners map
+- `private mode: 'prod' | 'dev'` - Operation mode
+- `private socketId: string | null` - Socket ID for HTTP requests
+
+### Instance Methods
+
+#### `sendMessage()`
+Sends a message to the conversation via HTTP.
+
+```typescript
+async sendMessage(content: object | string): Promise<void>
+```
+
+**Parameters:**
+- `content` (object | string): Message content
+  - If string: automatically wrapped as `{ type: 'text', text: content }`
+  - If object: can include `text`, `files`, `type`, etc.
+
+**Returns:** Promise<void>
+
+**Example:**
+```typescript
+// Simple text message
+await conversation.sendMessage('Hello!');
+
+// Complex message with files
+await conversation.sendMessage({
+  text: 'Check this document',
+  files: fileManager.toFilesArray()
+});
+```
+
+#### `onMessage()`
+Registers a listener for incoming messages from bot or live chat.
+
+```typescript
+onMessage(callback: (message: string, type: string) => void): void
+```
+
+**Parameters:**
+- `callback` (function): Function to handle messages
+  - `message` (string): Message content
+  - `type` (string): Message type ('ai_agent', 'human_agent', or 'error')
+
+**Special Handling:**
+- Automatically fetches large messages (413 error) via HTTP link
+- Handles general errors and converts to error messages
+
+**Example:**
+```typescript
+conversation.onMessage((message, type) => {
+  console.log(`${type}: ${message}`);
+  if (type === 'ai_agent') {
+    displayBotMessage(message);
+  } else if (type === 'human_agent') {
+    displayAgentMessage(message);
+  }
+});
+```
+
+#### `onActionReceived()`
+Registers a listener for receiving actions.
+
+```typescript
+onActionReceived(callback: (actions: [Action]) => void): void
+```
+
+**Parameters:**
+- `callback` (function): Function to handle actions
+  - `actions` (Action[]): Array of action objects with `id` and `data`
+
+**Example:**
+```typescript
+conversation.onActionReceived((actions) => {
+  actions.forEach(action => {
+    console.log(`Action received: ${action.id}`, action.data);
+  });
+});
+```
+
+#### `onConversationUpdate()`
+Registers a listener for conversation updates.
+
+```typescript
+onConversationUpdate(callback: (update: any) => void): void
+```
+
+**Parameters:**
+- `callback` (function): Function to handle updates
+  - `update.type` (string): Update type
+  - `update.conversationId` (string): Conversation ID
+  - `update.data` (any): Update data
+
+**Example:**
+```typescript
+conversation.onConversationUpdate((update) => {
+  console.log('Update:', update.type, update.data);
+});
+```
+
+#### `onError()`
+Registers a listener for error events.
+
+```typescript
+onError(callback: (error: any) => void): void
+```
+
+**Parameters:**
+- `callback` (function): Function to handle errors
+  - `error.conversationId` (string): Conversation ID
+  - `error.errorCode` (number): Error code
+  - `error.errorDesc` (string): Error description
+
+**Example:**
+```typescript
+conversation.onError((error) => {
+  console.error(`Error ${error.errorCode}: ${error.errorDesc}`);
+});
+```
+
+#### `sendAction()`
+Sends an action to the conversation.
+
+```typescript
+async sendAction(actionId: string, data: object = {}): Promise<void>
+```
+
+**Parameters:**
+- `actionId` (string): Unique action identifier
+- `data` (object, optional): Action data payload
+
+**Returns:** Promise<void>
+
+**Example:**
+```typescript
+await conversation.sendAction('button_clicked', {
+  buttonId: 'option1',
+  timestamp: Date.now()
+});
+```
+
+#### `setMetadata()`
+Sets or updates public conversation metadata.
+
+```typescript
+async setMetadata(metadata: object): Promise<void>
+```
+
+**Parameters:**
+- `metadata` (object): Metadata object to set
+
+**Returns:** Promise<void>
+
+**Throws:** Error if metadata is not an object
+
+**Example:**
+```typescript
+await conversation.setMetadata({
+  userPreference: 'email',
+  lastUpdated: new Date().toISOString()
+});
+```
+
+#### `setPrivateMetadata()`
+Sets or updates private conversation metadata (not visible to frontend).
+
+```typescript
+async setPrivateMetadata(privateMeta: object): Promise<void>
+```
+
+**Parameters:**
+- `privateMeta` (object): Private metadata object
+
+**Returns:** Promise<void>
+
+**Note:** Wraps metadata in `{ private: ... }` structure
+
+**Example:**
+```typescript
+await conversation.setPrivateMetadata({
+  internalNotes: 'Follow up required',
+  agentId: 'agent_456'
+});
+```
+
+#### `getMetadata()`
+Retrieves conversation metadata.
+
+```typescript
+async getMetadata(): Promise<object>
+```
+
+**Returns:** Promise<object> - Conversation metadata
+
+**Example:**
+```typescript
+const metadata = await conversation.getMetadata();
+console.log(metadata);
+```
+
+#### `getTranscript()`
+Requests the conversation transcript with automatic file URL refresh.
+
+```typescript
+async getTranscript(): Promise<object[]>
+```
+
+**Returns:** Promise<object[]> - Array of message objects with refreshed file URLs
+
+**Features:**
+- Automatically refreshes expired file URLs (< 5 minutes remaining)
+- Updates messages on server with refreshed URLs via `editMessage()`
+- Processes all files in parallel for performance
+
+**Example:**
+```typescript
+const transcript = await conversation.getTranscript();
+transcript.forEach(msg => {
+  console.log(`${msg.sender}: ${msg.text}`);
+  if (msg.files) {
+    msg.files.forEach(file => {
+      console.log(`File: ${file.filename}`);
+    });
+  }
+});
+```
+
+#### `editMessage()`
+Edits a message in the conversation.
+
+```typescript
+async editMessage(messageId: string, content: object | string): Promise<void>
+```
+
+**Parameters:**
+- `messageId` (string): ID of the message to edit
+- `content` (object | string): New message content
+  - If string: wrapped as `{ type: 'text', text: content }`
+
+**Returns:** Promise<void>
+
+**Example:**
+```typescript
+await conversation.editMessage('msg_789', 'Updated message text');
+
+// With full content object
+await conversation.editMessage('msg_789', {
+  type: 'text',
+  text: 'Updated text',
+  files: updatedFiles
+});
+```
+
+#### `delete()`
+Deletes the conversation.
+
+```typescript
+async delete(options: { softDelete?: boolean } = {}): Promise<void>
+```
+
+**Parameters:**
+- `options` (object, optional):
+  - `softDelete` (boolean, optional): True for soft delete, false for hard delete (default: true)
+
+**Returns:** Promise<void>
+
+**Example:**
+```typescript
+// Soft delete
+await conversation.delete();
+
+// Hard delete
+await conversation.delete({ softDelete: false });
+```
+
+#### `getConversationId()`
+Gets the conversation identifier.
+
+```typescript
+getConversationId(): string
+```
+
+**Returns:** string - Conversation ID
+
+#### `restartListeners()`
+Restarts WebSocket message listeners.
+
+```typescript
+restartListeners(): void
+```
+
+**Returns:** void
+
+**Use Case:** Called when reconnecting or re-initializing listeners
+
+#### `handleMessage()` (Private)
+Handles incoming WebSocket messages.
+
+```typescript
+private handleMessage(event: MessageEvent): void
+```
+
+**Parameters:**
+- `event` (MessageEvent): WebSocket message event
+
+**Internal Use:** Parses messages and dispatches to registered listeners
+
+#### `addListener()` (Private)
+Adds an event listener for a specific event type.
+
+```typescript
+private addListener(eventType: string, callback: Function): void
+```
+
+**Parameters:**
+- `eventType` (string): Event type to listen for
+- `callback` (Function): Callback function to invoke
+
+#### `removeListener()` (Private)
+Removes a specific event listener.
+
+```typescript
+private removeListener(eventType: string, callback: Function): void
+```
+
+**Parameters:**
+- `eventType` (string): Event type
+- `callback` (Function): Callback function to remove
+
+#### `sendPayload()` (Private)
+Sends a payload via HTTP API.
+
+```typescript
+private async sendPayload(eventType: string, payload: object): Promise<any>
+```
+
+**Parameters:**
+- `eventType` (string): Event type
+- `payload` (object): Payload data
+
+**Returns:** Promise<any> - Response data
+
+#### `sendPayloadViaHttp()` (Private)
+Sends a payload via HTTP API (primary communication method).
+
+```typescript
+private async sendPayloadViaHttp(message: object): Promise<any>
+```
+
+**Parameters:**
+- `message` (object): Message to send
+
+**Returns:** Promise<any> - Response data
+
+#### `getBaseUrl()` (Private)
+Gets the base URL for API requests based on current mode.
+
+```typescript
+private getBaseUrl(): string
+```
+
+**Returns:** string - Base URL
+
+#### `refreshExpiredFileUrls()` (Private)
+Refreshes expired file URLs in the transcript.
+
+```typescript
+private async refreshExpiredFileUrls(transcript: any[]): Promise<object[]>
+```
+
+**Parameters:**
+- `transcript` (any[]): Transcript array to process
+
+**Returns:** Promise<object[]> - Transcript with refreshed URLs
+
+---
+
+## CaptivateChatFileManager Class
+
+Handles file uploads, storage, and text extraction.
+
+### Constructor
+
+```typescript
+constructor(
+  file: File | Blob,
+  textContent: {
+    type: 'file_content';
+    text: string;
+    metadata: {
+      source: 'file_attachment';
+      originalFileName: string;
+      storageType?: 'direct';
+    };
+  },
+  type: string
+)
+```
+
+**Parameters:**
+- `file` (File | Blob): File to manage
+- `textContent` (object): Extracted text content with metadata
+- `type` (string): MIME type of the file
+
+**Properties:**
+- `public readonly type: 'files'` - Type identifier
+- `public readonly files: Array<FileObject>` - Array of file objects
+
+**FileObject Structure:**
+```typescript
+{
+  filename: string;
+  type: string;
+  file?: File | Blob;
+  url?: string;
+  storage?: {
+    fileKey: string;
+    presignedUrl: string;
+    expiresIn: number;
+    fileSize: number;
+    processingTime: number;
+  };
+  textContent: {
+    type: 'file_content';
+    text: string;
+    metadata: {
+      source: 'file_attachment';
+      originalFileName: string;
+      storageType?: 'direct';
+    };
+  };
+}
+```
+
+### Static Properties
+
+```typescript
+private static readonly FILE_TO_TEXT_API_URL = 'https://file-to-text.prod.captivat.io/api/file-to-text'
+private static readonly PRESIGNED_URL_API_URL = 'https://file-to-text.prod.captivat.io/api/presigned-url'
+```
+
+### Static Methods
+
+#### `CaptivateChatFileManager.create()`
+Factory method to create a file manager with automatic file-to-text conversion.
+
+```typescript
+static async create(options: {
+  file: File | Blob;
+  fileName?: string;
+  fileType?: string;
+  storage?: boolean;
+  url?: string;
+}): Promise<CaptivateChatFileManager>
+```
+
+**Parameters:**
+- `options.file` (File | Blob): The file to process
+- `options.fileName` (string, optional): Custom filename
+- `options.fileType` (string, optional): Custom MIME type
+- `options.storage` (boolean, optional): Whether to store file (default: true)
+- `options.url` (string, optional): URL when storage is false (required if storage=false)
+
+**Returns:** Promise<CaptivateChatFileManager> - File manager instance with proxy
+
+**Throws:** Error if storage=false and URL not provided
+
+**Example:**
+```typescript
+// With storage
+const fileManager = await CaptivateChatFileManager.create({
+  file: fileBlob,
+  fileName: 'document.pdf',
+  storage: true
+});
+
+// Without storage (requires URL)
+const fileManager = await CaptivateChatFileManager.create({
+  file: fileBlob,
+  fileName: 'image.jpg',
+  storage: false,
+  url: 'https://example.com/image.jpg'
+});
+```
+
+#### `CaptivateChatFileManager.createFile()`
+Creates a single file object (without the wrapper).
+
+```typescript
+static async createFile(options: {
+  file: File | Blob;
+  fileName?: string;
+  fileType?: string;
+  storage?: boolean;
+  url?: string;
+}): Promise<FileObject>
+```
+
+**Parameters:** Same as `create()`
+
+**Returns:** Promise<FileObject> - Single file object
+
+**Example:**
+```typescript
+const fileObj = await CaptivateChatFileManager.createFile({
+  file: pdfBlob,
+  fileName: 'report.pdf'
+});
+```
+
+#### `CaptivateChatFileManager.createMultiple()`
+Processes multiple files in parallel.
+
+```typescript
+static async createMultiple(options: {
+  files: (File | Blob)[];
+  storage?: boolean;
+  urls?: string[];
+}): Promise<CaptivateChatFileManager>
+```
+
+**Parameters:**
+- `options.files` (Array<File | Blob>): Array of files to process
+- `options.storage` (boolean, optional): Whether to store files (default: true)
+- `options.urls` (string[], optional): Array of URLs when storage=false (must match file count)
+
+**Returns:** Promise<CaptivateChatFileManager> - File manager with all processed files
+
+**Throws:** Error if storage=false and URLs don't match file count
+
+**Example:**
+```typescript
+const fileManager = await CaptivateChatFileManager.createMultiple({
+  files: [file1, file2, file3],
+  storage: true
+});
+
+await conversation.sendMessage({
+  text: 'Multiple files',
+  files: fileManager.toFilesArray()
+});
+```
+
+#### `CaptivateChatFileManager.getSecureFileUrl()`
+Generates a secure presigned URL for a stored file.
+
+```typescript
+static async getSecureFileUrl(
+  fileKey: string,
+  expiresIn: number = 7200
+): Promise<string>
+```
+
+**Parameters:**
+- `fileKey` (string): File key from storage response
+- `expiresIn` (number, optional): Expiration time in seconds (default: 7200 = 2 hours)
+
+**Returns:** Promise<string> - Presigned URL
+
+**Throws:** Error if URL generation fails
+
+**Example:**
+```typescript
+const url = await CaptivateChatFileManager.getSecureFileUrl(
+  'file_abc123',
+  3600 // 1 hour
+);
+```
+
+#### `CaptivateChatFileManager.convertFileToText()` (Private)
+Converts a file to text using the file-to-text API endpoint.
+
+```typescript
+private static async convertFileToText(
+  file: File | Blob,
+  fileName: string,
+  includeMetadata: boolean,
+  storage: boolean
+): Promise<{text: string, storageInfo?: any}>
+```
+
+**Parameters:**
+- `file` (File | Blob): File to convert
+- `fileName` (string): File name
+- `includeMetadata` (boolean): Whether to include metadata
+- `storage` (boolean): Whether to store the file
+
+**Returns:** Promise<object> with `text` and optional `storageInfo`
+
+#### `CaptivateChatFileManager.createProxy()` (Private)
+Creates a proxy for array-like behavior.
+
+```typescript
+static createProxy(instance: CaptivateChatFileManager): CaptivateChatFileManager
+```
+
+**Parameters:**
+- `instance` (CaptivateChatFileManager): Instance to wrap
+
+**Returns:** CaptivateChatFileManager - Proxied instance
+
+### Instance Methods
+
+#### `getFirstFile()`
+Gets the first file from the files array.
+
+```typescript
+getFirstFile(): FileObject | undefined
+```
+
+**Returns:** FileObject | undefined
+
+**Example:**
+```typescript
+const file = fileManager.getFirstFile();
+console.log(file.filename);
+```
+
+#### `getFilename()`
+Gets the filename of the first file.
+
+```typescript
+getFilename(): string | undefined
+```
+
+**Returns:** string | undefined
+
+**Example:**
+```typescript
+const filename = fileManager.getFilename();
+```
+
+#### `getTextContent()`
+Gets the extracted text content of the first file.
+
+```typescript
+getTextContent(): string
+```
+
+**Returns:** string - Extracted text or empty string
+
+**Example:**
+```typescript
+const text = fileManager.getTextContent();
+console.log('Extracted text:', text);
+```
+
+#### `getFileType()`
+Gets the MIME type of the first file.
+
+```typescript
+getFileType(): string | undefined
+```
+
+**Returns:** string | undefined
+
+**Example:**
+```typescript
+const mimeType = fileManager.getFileType();
+console.log('MIME type:', mimeType);
+```
+
+#### `toFilesArray()`
+Returns the files array for message sending.
+
+```typescript
+toFilesArray(): Array<FileObject>
+```
+
+**Returns:** Array<FileObject>
+
+**Example:**
+```typescript
+await conversation.sendMessage({
+  text: 'Document attached',
+  files: fileManager.toFilesArray()
+});
+```
+
+#### `refreshSecureUrl()`
+Refreshes the secure URL for the first file.
+
+```typescript
+async refreshSecureUrl(expiresIn: number = 7200): Promise<string | undefined>
+```
+
+**Parameters:**
+- `expiresIn` (number, optional): Expiration time in seconds (default: 7200)
+
+**Returns:** Promise<string | undefined> - Refreshed URL or undefined if no storage info
+
+**Example:**
+```typescript
+const newUrl = await fileManager.refreshSecureUrl(3600);
+if (newUrl) {
+  console.log('Refreshed URL:', newUrl);
+}
+```
+
+### Array-like Behavior
+
+The class is iterable and has array-like properties:
+
+```typescript
+// Get length
+console.log(fileManager.length); // Number of files
+
+// Iterate
+for (const file of fileManager) {
+  console.log(file.filename);
+}
+
+// Symbol.iterator
+const iterator = fileManager[Symbol.iterator]();
+```
+
+**Properties:**
+- `length` (number): Number of files in the array
+- `[Symbol.iterator]`: Makes the class iterable
+- `[Symbol.toStringTag]`: Returns 'Array' for array-like behavior
+
+---
+
+## CaptivateChatManager Class
+
+Manages multiple API instances for multi-tenant scenarios.
+
+### Constructor
+
+```typescript
+constructor(apiKeys: string[], mode: 'prod' | 'dev' = 'prod')
+```
+
+**Parameters:**
+- `apiKeys` (string[]): Array of API keys
+- `mode` ('prod' | 'dev', optional): Operation mode (default: 'prod')
+
+**Properties:**
+- `private apiInstances: { [apiKey: string]: CaptivateChatAPI }` - Map of API instances keyed by API key
+
+### Static Methods
+
+#### `CaptivateChatManager.create()`
+Factory method to create manager with all API instances connected.
+
+```typescript
+static async create(
+  apiKeys: string[],
+  mode: 'prod' | 'dev' = 'prod'
+): Promise<CaptivateChatManager>
+```
+
+**Parameters:**
+- `apiKeys` (string[]): Array of API keys
+- `mode` ('prod' | 'dev', optional): Operation mode
+
+**Returns:** Promise<CaptivateChatManager> - Connected manager instance
+
+**Features:**
+- Creates guarded API instances using `CaptivateChatAPI.create()`
+- All instances are automatically connected
+- Returns fully initialized manager
+
+**Example:**
+```typescript
+const manager = await CaptivateChatManager.create(
+  ['key1', 'key2', 'key3'],
+  'prod'
+);
+```
+
+### Instance Methods
+
+#### `connectAll()`
+Connects all API instances.
+
+```typescript
+async connectAll(): Promise<void>
+```
+
+**Returns:** Promise<void>
+
+**Note:** Not needed if using `create()` factory method
+
+**Example:**
+```typescript
+const manager = new CaptivateChatManager(['key1', 'key2']);
+await manager.connectAll();
+```
+
+#### `getUserConversations()`
+Gets conversations across multiple API keys.
+
+```typescript
+async getUserConversations(options: {
+  userId: string;
+  apiKeys?: string[];
+  filter?: object;
+  search?: object;
+  pagination?: { page?: string | number; limit?: string | number };
+}): Promise<{
+  conversations: Conversation[];
+  pagination?: any;
+}>
+```
+
+**Parameters:**
+- `options.userId` (string): User identifier
+- `options.apiKeys` (string[], optional): Specific API keys to search (defaults to all)
+- `options.filter` (object, optional): Filter criteria
+- `options.search` (object, optional): Search parameters
+- `options.pagination` (object, optional): Pagination settings
+
+**Returns:** Promise<object> with:
+- `conversations` (Conversation[]): Array of conversations with correct socket bindings
+- `pagination` (object, optional): Pagination metadata
+
+**Features:**
+- Uses first API instance to make merged request
+- Rebuilds Conversation objects with correct sockets
+- Validates API instances and sockets
+
+**Example:**
+```typescript
+const result = await manager.getUserConversations({
+  userId: 'user123',
+  apiKeys: ['key1', 'key2'],
+  filter: { status: 'active' },
+  pagination: { page: 1, limit: 20 }
+});
+
+console.log(`Found ${result.conversations.length} conversations`);
+result.conversations.forEach(conv => {
+  console.log(`Conversation: ${conv.getConversationId()}`);
+});
+```
+
+#### `getApiInstance()`
+Gets a specific API instance by key.
+
+```typescript
+getApiInstance(apiKey: string): CaptivateChatAPI | undefined
+```
+
+**Parameters:**
+- `apiKey` (string): API key
+
+**Returns:** CaptivateChatAPI | undefined
+
+**Example:**
+```typescript
+const api = manager.getApiInstance('key1');
+if (api) {
+  const conv = await api.createConversation('user123');
+}
+```
+
+---
+
+## Type Definitions
+
+### ApiKey Type
+```typescript
+type ApiKey = string;
+```
+
+**Purpose:** Type alias for API key strings used in CaptivateChatManager.
+
+### Action Interface
+```typescript
+interface Action {
+  id: string;
+  data: any;
+}
+```
+
+**Purpose:** Defines the structure for actions sent between client and server.
+
+**Properties:**
+- `id` (string): Unique action identifier
+- `data` (any): Action payload data
+
+### Message Content
+```typescript
+type MessageContent = string | {
+  type?: string;
+  text?: string;
+  files?: Array<FileObject>;
+  [key: string]: any;
+}
+```
+
+### Pagination
+```typescript
+interface Pagination {
+  page?: string | number;
+  limit?: string | number;
+}
+
+interface PaginationResponse {
+  hasNextPage: boolean;
+  hasPrevPage: boolean;
+  page: number;
+  pageSize: number;
+  total: number;
+  totalPages: number;
+}
+```
+
+### Delete Options
+```typescript
+interface DeleteOptions {
+  softDelete?: boolean; // default: true
+}
+```
+
+### File Object
+```typescript
+interface FileObject {
+  filename: string;
+  type: string;
+  file?: File | Blob;
+  url?: string;
+  storage?: {
+    fileKey: string;
+    presignedUrl: string;
+    expiresIn: number;
+    fileSize: number;
+    processingTime: number;
+  };
+  textContent: {
+    type: 'file_content';
+    text: string;
+    metadata: {
+      source: 'file_attachment';
+      originalFileName: string;
+      storageType?: 'direct';
+    };
+  };
+}
+```
+
+### Create Conversation Options
+```typescript
+interface CreateConversationOptions {
+  userId: string;
+  userBasicInfo?: object;
+  metadata?: Record<string, any>;
+  autoConversationStart?: 'bot-first' | 'user-first';
+  privateMetadata?: object;
+}
+```
+
+### Get User Conversations Options
+```typescript
+interface GetUserConversationsOptions {
+  userId: string;
+  filter?: object;
+  search?: object;
+  pagination?: {
+    page?: string | number;
+    limit?: string | number;
+  };
+  apiKeys?: string[];
+}
+```
+
+---
+
+## Environment Support
+
+The SDK automatically detects and works in multiple environments:
+
+### Browser Environment
+- Uses native `window.WebSocket`
+- Uses native `fetch` API
+- No additional dependencies required
+
+### Node.js Environment
+- Requires `ws` module for WebSocket support
+- Uses native `fetch` (Node.js 18+) or polyfill
+- Install: `npm install ws`
+
+### React Native Environment
+- Uses `global.WebSocket`
+- Uses native `fetch` API
+- No additional dependencies required
+
+**WebSocket Detection Logic:**
+```typescript
+// Browser
+if (typeof window !== 'undefined' && window.WebSocket) {
+  WebSocketImpl = window.WebSocket;
+}
+// React Native
+else if (typeof global !== 'undefined' && global.WebSocket) {
+  WebSocketImpl = global.WebSocket;
+}
+// Node.js
+else {
+  WebSocketImpl = require('ws');
+}
+```
+
+---
+
+## API Endpoints Reference
+
+### File-to-Text API
+```
+POST https://file-to-text.prod.captivat.io/api/file-to-text
+```
+**Purpose:** Converts files to text with optional storage
+
+**Request:**
+- Method: POST
+- Content-Type: multipart/form-data
+- Body: FormData with file, includeMetadata, storage
+
+**Response:**
+```json
+{
+  "success": true,
+  "text": "extracted text content",
+  "fileKey": "file_key_123",
+  "presignedUrl": "https://...",
+  "expiresIn": 7200,
+  "fileSize": 12345,
+  "processingTime": 150
+}
+```
+
+### Presigned URL API
+```
+POST https://file-to-text.prod.captivat.io/api/presigned-url
+```
+**Purpose:** Generates secure presigned URLs for stored files
+
+**Request:**
+```json
+{
+  "fileKey": "file_key_123",
+  "expiresIn": 7200
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "presignedUrl": "https://..."
+}
+```
+
+### Custom Channel API
+```
+POST https://channel.{prod|dev}.captivat.io/api/custom-channel/sockets/message
+```
+**Purpose:** Sends messages and events via HTTP
+
+**Headers:**
+- `x-api-key`: Your API key
+- `Content-Type`: application/json
+- `Accept`: application/json
+
+**Request:**
+```json
+{
+  "action": "sendMessage",
+  "event": {
+    "event_type": "user_message",
+    "event_payload": {
+      "conversation_id": "conv_123",
+      "content": { "type": "text", "text": "Hello" }
+    },
+    "socket_id": "socket_abc"
+  }
+}
+```
+
+### Transcript API
+```
+GET https://channel.{prod|dev}.captivat.io/api/transcript?conversation_id={id}
+```
+**Purpose:** Retrieves conversation transcript
+
+**Headers:**
+- `x-api-key`: Your API key
+- `Accept`: application/json
+
+**Response:**
+```json
+{
+  "transcript": [
+    {
+      "message_id": "msg_1",
+      "sender": "user",
+      "text": "Hello",
+      "timestamp": "2025-12-17T10:00:00Z",
+      "files": []
+    }
+  ]
+}
+```
+
+---
+
+## Event Types
+
+### WebSocket Events Received
+
+| Event Type | Description | Payload Structure |
+|------------|-------------|-------------------|
+| `socket_connected` | WebSocket connection confirmed | `{ socket_id: string }` |
+| `conversation_start_success` | Conversation created successfully | `{ conversation_id: string }` |
+| `bot_message` | Message from AI agent | `{ content: string }` |
+| `livechat_message` | Message from human agent | `{ content: string }` |
+| `action` | Action received from agent | `{ actions: Action[] }` |
+| `conversation_update` | Conversation state updated | `{ type: string, conversation_id: string, data: any }` |
+| `general_error` | Error occurred | `{ conversation_id: string, error_code: number, error_desc: string, message_link?: string }` |
+
+### HTTP Events Sent
+
+| Event Type | Description | Payload |
+|------------|-------------|---------|
+| `conversation_start` | Create new conversation | `{ userId, userBasicInfo, metadata }` |
+| `user_message` | Send user message | `{ conversation_id, content, client_msg_id }` |
+| `action` | Send action | `{ conversation_id, id, data, type }` |
+| `metadata` | Update metadata | `{ conversation_id, metadata }` |
+| `metadata_request` | Request metadata | `{ conversation_id }` |
+| `edit_message` | Edit message | `{ conversation_id, message_id, content }` |
+| `delete_conversation` | Delete conversation | `{ conversation_id, softdelete }` |
+| `get_user_conversations` | Get conversations (v1) | `{ userId }` |
+| `get_user_conversations_v2` | Get conversations with filters | `{ userId, filter?, search?, pagination?, apiKeys? }` |
+| `delete_user_conversations` | Delete all user conversations | `{ userId, softdelete }` |
+
+---
+
+## Error Handling
+
+### Error Codes
+
+| Code | Description | Handling |
+|------|-------------|----------|
+| 413 | Message too large for WebSocket | Automatically fetched via message_link |
+| 400-499 | Client errors | Check request parameters |
+| 500-599 | Server errors | Retry or contact support |
+| 1000 | Normal WebSocket closure | No action needed |
+| 1006 | Abnormal WebSocket closure | Automatic reconnection triggered |
+
+### Automatic Reconnection
+
+The SDK automatically handles WebSocket disconnections:
+
+**Configuration:**
+- `maxReconnectAttempts`: 5 (default)
+- `reconnectDelay`: 3000ms (default)
+- Exponential backoff: Not implemented (fixed delay)
+
+**Reconnection Logic:**
+1. Detect socket disconnection
+2. Check if reconnect attempts < max attempts
+3. Wait for reconnect delay
+4. Attempt to reconnect
+5. Reset counter on success
+6. Throw error if max attempts reached
+
+**Socket Guard Proxy:**
+- Automatically checks socket state before method calls
+- Triggers reconnection if socket is not active
+- Transparent to the user (no manual intervention needed)
+
+### Error Examples
+
+```typescript
+// Handle connection errors
+try {
+  const api = await CaptivateChatAPI.create('invalid-key');
+} catch (error) {
+  console.error('Connection failed:', error.message);
+}
+
+// Handle message sending errors
+try {
+  await conversation.sendMessage('Hello');
+} catch (error) {
+  console.error('Failed to send message:', error.message);
+}
+
+// Listen for conversation errors
+conversation.onError((error) => {
+  console.error(`Error ${error.errorCode}: ${error.errorDesc}`);
+  if (error.errorCode === 413) {
+    console.log('Message was too large but will be fetched automatically');
+  }
+});
+```
+
+---
+
+## Best Practices
+
+### 1. Always Use Factory Methods
+```typescript
+// ✅ Good - automatic connection and guard
+const api = await CaptivateChatAPI.create('api-key', 'prod');
+
+// ❌ Bad - manual connection required
+const api = new CaptivateChatAPI('api-key', 'prod');
+await api.connect();
+```
+
+### 2. Enable Debug Mode During Development
+```typescript
+CaptivateChatAPI.setDebugMode(true);
+```
+
+### 3. Handle Errors Properly
+```typescript
+conversation.onError((error) => {
+  console.error('Conversation error:', error);
+  // Implement error recovery logic
+});
+```
+
+### 4. Use Metadata Wisely
+```typescript
+// Public metadata - visible to frontend
+await conversation.setMetadata({
+  userPreference: 'email',
+  theme: 'dark'
+});
+
+// Private metadata - backend only
+await conversation.setPrivateMetadata({
+  internalNotes: 'VIP customer',
+  agentId: 'agent_123'
+});
+```
+
+### 5. Enable File Storage
+```typescript
+// ✅ Good - files stored with presigned URLs
+const fileManager = await CaptivateChatFileManager.create({
+  file: fileBlob,
+  storage: true
+});
+
+// ⚠️ Use only if you have external storage
+const fileManager = await CaptivateChatFileManager.create({
+  file: fileBlob,
+  storage: false,
+  url: 'https://your-storage.com/file.pdf'
+});
+```
+
+### 6. Cleanup on Unmount
+```typescript
+// React example
+useEffect(() => {
+  const setupConversation = async () => {
+    const api = await CaptivateChatAPI.create('key');
+    const conv = await api.createConversation('user-id');
+    
+    conv.onMessage((msg) => setMessages(prev => [...prev, msg]));
+  };
+  
+  setupConversation();
+  
+  return () => {
+    // Cleanup listeners if needed
+  };
+}, []);
+```
+
+### 7. Use Pagination for Large Lists
+```typescript
+const { conversations, pagination } = await api.getUserConversations({
+  userId: 'user123',
+  pagination: { page: 1, limit: 20 }
+});
+
+if (pagination.hasNextPage) {
+  // Load more conversations
+}
+```
+
+### 8. URL Refresh Handled Automatically
+```typescript
+// ✅ getTranscript automatically refreshes expired URLs
+const transcript = await conversation.getTranscript();
+
+// No manual refresh needed!
+```
+
+### 9. Use Multi-File Upload Efficiently
+```typescript
+// Process all files in parallel
+const fileManager = await CaptivateChatFileManager.createMultiple({
+  files: [file1, file2, file3]
+});
+
+await conversation.sendMessage({
+  text: 'Here are the files',
+  files: fileManager.toFilesArray()
+});
+```
+
+### 10. Handle Large Messages
+```typescript
+// SDK automatically handles 413 errors
+conversation.onMessage((message, type) => {
+  // Large messages are fetched automatically via HTTP
+  displayMessage(message);
+});
+```
+
+---
+
+## Complete Example
+
+```typescript
+import { 
+  CaptivateChatAPI, 
+  CaptivateChatFileManager,
+  CaptivateChatManager 
+} from 'captivate-chat-api-ts';
+
+// Enable debug mode during development
+CaptivateChatAPI.setDebugMode(true);
+
+// Single API instance
+const api = await CaptivateChatAPI.create('your-api-key', 'prod');
+
+// Create conversation with metadata
+const conversation = await api.createConversation(
+  'user123',
+  { name: 'John Doe', email: 'john@example.com' },
+  { source: 'website', campaign: 'summer2024' },
+  'bot-first',
+  { internalNotes: 'VIP customer' }
+);
+
+// Setup all listeners
+conversation.onMessage((message, type) => {
+  if (type === 'ai_agent') {
+    console.log('Bot:', message);
+  } else if (type === 'human_agent') {
+    console.log('Agent:', message);
+  } else if (type === 'error') {
+    console.error('Error:', message);
+  }
+});
+
+conversation.onError((error) => {
+  console.error(`Error ${error.errorCode}: ${error.errorDesc}`);
+});
+
+conversation.onActionReceived((actions) => {
+  actions.forEach(action => {
+    console.log('Action:', action.id, action.data);
+    // Handle action (e.g., button click)
+  });
+});
+
+conversation.onConversationUpdate((update) => {
+  console.log('Update:', update.type, update.data);
+});
+
+// Send text message
+await conversation.sendMessage('Hello, I need help!');
+
+// Send message with single file
+const fileManager = await CaptivateChatFileManager.create({
+  file: fileBlob,
+  fileName: 'document.pdf',
+  storage: true
+});
+
+console.log('File text:', fileManager.getTextContent());
+
+await conversation.sendMessage({
+  text: 'Please review this document',
+  files: fileManager.toFilesArray()
+});
+
+// Send message with multiple files
+const multiFileManager = await CaptivateChatFileManager.createMultiple({
+  files: [file1, file2, file3],
+  storage: true
+});
+
+await conversation.sendMessage({
+  text: 'Here are all the files',
+  files: multiFileManager.toFilesArray()
+});
+
+// Get transcript with auto-refreshed file URLs
+const transcript = await conversation.getTranscript();
+console.log('Conversation history:', transcript);
+
+// Update metadata
+await conversation.setMetadata({
+  userPreference: 'email',
+  priority: 'high'
+});
+
+// Update private metadata
+await conversation.setPrivateMetadata({
+  agentAssigned: 'agent_456',
+  escalationLevel: 2
+});
+
+// Get metadata
+const metadata = await conversation.getMetadata();
+console.log('Metadata:', metadata);
+
+// Edit a message
+await conversation.editMessage('msg_789', 'Updated message text');
+
+// Send action
+await conversation.sendAction('button_clicked', {
+  buttonId: 'option1',
+  timestamp: Date.now()
+});
+
+// Get all user conversations with filtering
+const { conversations, pagination } = await api.getUserConversations({
+  userId: 'user123',
+  filter: { status: 'active' },
+  search: { query: 'help' },
+  pagination: { page: 1, limit: 20 }
+});
+
+console.log(`Found ${conversations.length} conversations`);
+console.log('Pagination:', pagination);
+
+// Delete conversation (soft delete)
+await conversation.delete({ softDelete: true });
+
+// Delete all user conversations
+await api.deleteUserConversations('user123', { softDelete: false });
+
+// Multi-tenant example
+const manager = await CaptivateChatManager.create(
+  ['key1', 'key2', 'key3'],
+  'prod'
+);
+
+const multiResult = await manager.getUserConversations({
+  userId: 'user123',
+  apiKeys: ['key1', 'key2'],
+  pagination: { page: 1, limit: 50 }
+});
+
+console.log(`Found ${multiResult.conversations.length} conversations across multiple API keys`);
+
+// Get specific API instance
+const specificApi = manager.getApiInstance('key1');
+if (specificApi) {
+  const newConv = await specificApi.createConversation('user456');
+}
+```
+
+---
+
+## Troubleshooting
+
+### Common Issues
+
+**Issue:** WebSocket not connecting
+```typescript
+// Solution: Check API key and mode
+CaptivateChatAPI.setDebugMode(true);
+const api = await CaptivateChatAPI.create('correct-api-key', 'prod');
+```
+
+**Issue:** Files not uploading
+```typescript
+// Solution: Ensure file is Blob or File
+const fileManager = await CaptivateChatFileManager.create({
+  file: fileBlob, // Must be Blob or File
+  storage: true
+});
+```
+
+**Issue:** Messages not received
+```typescript
+// Solution: Setup listeners before sending messages
+conversation.onMessage((msg, type) => console.log(msg));
+await conversation.sendMessage('Hello');
+```
+
+**Issue:** Expired file URLs
+```typescript
+// Solution: Use getTranscript() which auto-refreshes
+const transcript = await conversation.getTranscript();
+// URLs are automatically refreshed if expired
+```
+
+**Issue:** Socket disconnected
+```typescript
+// Solution: SDK auto-reconnects, but you can manually check
+if (!api.isSocketActive()) {
+  await api.reconnect();
+}
+```
+
+---
+
+## Version History
+
+This documentation is for **TypeScript SDK v2.0+**
+
+Key features:
+- Hybrid HTTP/WebSocket communication
+- Automatic file-to-text conversion
+- Multi-tenant support via CaptivateChatManager
+- Automatic URL refresh for file attachments
+- Socket guard proxy for auto-reconnection
+- Debug mode for development
+
+---
+
+## Support
+
+For issues, questions, or feature requests:
+- GitHub: https://github.com/captivatechat/captivate-chat-api
+- Email: support@captivatechat.ai
+- Documentation: https://docs.captivatechat.ai

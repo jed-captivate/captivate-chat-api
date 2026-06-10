@@ -1,0 +1,45 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path="README.md" />
+    <File Path=".editorconfig" />
+    <File Path="Directory.Build.props" />
+    <File Path="Directory.Packages.props" />
+  </Folder>
+  <Folder Name="/docs/">
+    <File Path="docs\README.md" />
+    <File Path="docs\ARCHITECTURE.md" />
+    <File Path="docs\PACKAGE_MANAGEMENT.md" />
+    <File Path="docs\PROJECT_STRUCTURE.md" />
+    <File Path="docs\IMPLEMENTATION_GUIDE.md" />
+    <File Path="docs\CENTRALIZED_PACKAGES_SUMMARY.md" />
+    <File Path="docs\BEST_PRACTICES_ANALYSIS.md" />
+  </Folder>
+  <Folder Name="/docs/ts/">
+    <File Path="docs\ts\API_Folder_Documentation.txt" />
+    <File Path="docs\ts\API_Folder_Documentation_Detailed.txt" />
+    <File Path="docs\ts\CaptivateChatAPI_UserManual.txt" />
+    <File Path="docs\ts\Plan_DotNet_SDK.txt" />
+  </Folder>
+  <Folder Name="/src/">
+    <File Path="src\README.md" />
+    <Project Path="src\Vienna\Vienna.csproj" />
+  </Folder>
+  <Folder Name="/examples/">
+    <Project Path="examples\Vienna.Examples\Vienna.Examples.csproj" />
+    <File Path="examples\MinimalApi\README.md" />
+    <File Path="examples\MinimalApi\QUICK_START.md" />
+    <File Path="examples\MinimalApi\IMPLEMENTATION_SUMMARY.md" />
+    <File Path="examples\MinimalApi\test-api.sh" />
+    <Project Path="examples\MinimalApi\MinimalApi.csproj" />
+    <File Path="examples\QuickStart\README.md" />
+    <Project Path="examples\QuickStart\Vienna.QuickStart\Vienna.QuickStart.csproj" />
+    <File Path="examples\MinimalApi.NuGet\Vienna.MinimalApi.NuGet\README.md" />
+    <Project Path="examples\MinimalApi.NuGet\Vienna.MinimalApi.NuGet\Vienna.MinimalApi.NuGet.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <File Path="tests\README.md" />
+    <File Path="tests\Vienna.Tests\README.md" />
+    <Project Path="tests\Vienna.Tests\Vienna.Tests.csproj" />
+    <Project Path="tests\BehaviorTest\BehaviorTest.csproj" />
+  </Folder>
+</Solution>
